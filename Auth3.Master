@@ -1,0 +1,63 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Auth3.Master.vb" Inherits="evoucherv1.Auth3" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8" />
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="https://www.mtc.com.na/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://www.mtc.com.na/assets/css/style.css">
+
+    <!--Form Wizard-->
+    <link rel="stylesheet" href="plugins/jquery-steps/jquery.steps.css">
+
+    <!-- App css -->
+    <link href="~/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/jquery-ui.min.css" rel="stylesheet">
+    <link href="~/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+    <%--  <style type="text/css">
+        .auth-bg {
+            background-image: url(assets/login.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+    </style>--%>
+
+    <asp:ContentPlaceHolder runat="server" ID="AuthHead">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body >
+    
+
+    <asp:ContentPlaceHolder runat="server" ID="MainContent">
+    </asp:ContentPlaceHolder>
+
+
+    <!-- jQuery  -->
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/metismenu.min.js"></script>
+    <script src="../assets/js/waves.js"></script>
+    <script src="../assets/js/feather.min.js"></script>
+    <script src="../assets/js/jquery.slimscroll.min.js"></script>
+
+    <script src="../assets/js/app.js"></script>
+
+    <asp:ContentPlaceHolder runat="server" ID="AuthScripts">
+    </asp:ContentPlaceHolder>
+</body>
+
+</html>

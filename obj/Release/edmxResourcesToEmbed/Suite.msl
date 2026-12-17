@@ -1,0 +1,766 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="v360apiModelStoreContainer" CdmEntityContainer="v360apiEntities">
+    <EntitySetMapping Name="api_headers">
+      <EntityTypeMapping TypeName="v360apiModel.api_headers">
+        <MappingFragment StoreEntitySet="api_headers">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="api" ColumnName="api" />
+          <ScalarProperty Name="parameter_name" ColumnName="parameter_name" />
+          <ScalarProperty Name="parameter_value" ColumnName="parameter_value" />
+          <ScalarProperty Name="is_active" ColumnName="is_active" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="api_requests">
+      <EntityTypeMapping TypeName="v360apiModel.api_requests">
+        <MappingFragment StoreEntitySet="api_requests">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="api" ColumnName="api" />
+          <ScalarProperty Name="parameter_name" ColumnName="parameter_name" />
+          <ScalarProperty Name="data_type" ColumnName="data_type" />
+          <ScalarProperty Name="mandatory_optional" ColumnName="mandatory_optional" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="api_responses">
+      <EntityTypeMapping TypeName="v360apiModel.api_responses">
+        <MappingFragment StoreEntitySet="api_responses">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="api" ColumnName="api" />
+          <ScalarProperty Name="parameter_name" ColumnName="parameter_name" />
+          <ScalarProperty Name="data_type" ColumnName="data_type" />
+          <ScalarProperty Name="source_parameter_name" ColumnName="source_parameter_name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="api_settings">
+      <EntityTypeMapping TypeName="v360apiModel.api_settings">
+        <MappingFragment StoreEntitySet="api_settings">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="value" ColumnName="value" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="api_transactions">
+      <EntityTypeMapping TypeName="v360apiModel.api_transactions">
+        <MappingFragment StoreEntitySet="api_transactions">
+          <ScalarProperty Name="branch" ColumnName="branch" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="channel" ColumnName="channel" />
+          <ScalarProperty Name="api" ColumnName="api" />
+          <ScalarProperty Name="origin_id" ColumnName="origin_id" />
+          <ScalarProperty Name="transaction_date" ColumnName="transaction_date" />
+          <ScalarProperty Name="origin_ip" ColumnName="origin_ip" />
+          <ScalarProperty Name="origin_agent" ColumnName="origin_agent" />
+          <ScalarProperty Name="origin_request" ColumnName="origin_request" />
+          <ScalarProperty Name="destination_url" ColumnName="destination_url" />
+          <ScalarProperty Name="destination_request" ColumnName="destination_request" />
+          <ScalarProperty Name="destination_response" ColumnName="destination_response" />
+          <ScalarProperty Name="destination_content" ColumnName="destination_content" />
+          <ScalarProperty Name="origin_response" ColumnName="origin_response" />
+          <ScalarProperty Name="authtoken" ColumnName="authtoken" />
+          <ScalarProperty Name="request_id" ColumnName="request_id" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="accept" ColumnName="accept" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="apis">
+      <EntityTypeMapping TypeName="v360apiModel.api">
+        <MappingFragment StoreEntitySet="apis">
+          <ScalarProperty Name="accessibility" ColumnName="accessibility" />
+          <ScalarProperty Name="authorization" ColumnName="authorization" />
+          <ScalarProperty Name="accept" ColumnName="accept" />
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="http_method" ColumnName="http_method" />
+          <ScalarProperty Name="action_name" ColumnName="action_name" />
+          <ScalarProperty Name="api_type" ColumnName="api_type" />
+          <ScalarProperty Name="request_url" ColumnName="request_url" />
+          <ScalarProperty Name="request_host" ColumnName="request_host" />
+          <ScalarProperty Name="request_user_agent" ColumnName="request_user_agent" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="request_body" ColumnName="request_body" />
+          <ScalarProperty Name="sample_request" ColumnName="sample_request" />
+          <ScalarProperty Name="sample_response" ColumnName="sample_response" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="channels">
+      <EntityTypeMapping TypeName="v360apiModel.channel">
+        <MappingFragment StoreEntitySet="channels">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="physical_address" ColumnName="physical_address" />
+          <ScalarProperty Name="api_username" ColumnName="api_username" />
+          <ScalarProperty Name="api_password" ColumnName="api_password" />
+          <ScalarProperty Name="api_auth_token" ColumnName="api_auth_token" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="dealer_profile">
+      <EntityTypeMapping TypeName="v360apiModel.dealer_profile">
+        <MappingFragment StoreEntitySet="dealer_profile">
+          <ScalarProperty Name="comment" ColumnName="comment" />
+          <ScalarProperty Name="authorized_apis" ColumnName="authorized_apis" />
+          <ScalarProperty Name="registry_client_type" ColumnName="registry_client_type" />
+          <ScalarProperty Name="api_channel" ColumnName="api_channel" />
+          <ScalarProperty Name="is_api_active" ColumnName="is_api_active" />
+          <ScalarProperty Name="api_auth_token" ColumnName="api_auth_token" />
+          <ScalarProperty Name="api_password" ColumnName="api_password" />
+          <ScalarProperty Name="api_username" ColumnName="api_username" />
+          <ScalarProperty Name="application_status" ColumnName="application_status" />
+          <ScalarProperty Name="branches_" ColumnName="branches_" />
+          <ScalarProperty Name="directors_id" ColumnName="directors_id" />
+          <ScalarProperty Name="request_letter_on_company_letterhead" ColumnName="request_letter_on_company_letterhead" />
+          <ScalarProperty Name="company_registration_documents" ColumnName="company_registration_documents" />
+          <ScalarProperty Name="number_of_employees" ColumnName="number_of_employees" />
+          <ScalarProperty Name="town" ColumnName="town" />
+          <ScalarProperty Name="operating_address" ColumnName="operating_address" />
+          <ScalarProperty Name="registered_address" ColumnName="registered_address" />
+          <ScalarProperty Name="type_of_business" ColumnName="type_of_business" />
+          <ScalarProperty Name="country_of_registration_" ColumnName="country_of_registration_" />
+          <ScalarProperty Name="type_of_legal_entity" ColumnName="type_of_legal_entity" />
+          <ScalarProperty Name="representative_name" ColumnName="representative_name" />
+          <ScalarProperty Name="registration_no" ColumnName="registration_no" />
+          <ScalarProperty Name="registered_name" ColumnName="registered_name" />
+          <ScalarProperty Name="entity" ColumnName="entity" />
+          <ScalarProperty Name="commission_type" ColumnName="commission_type" />
+          <ScalarProperty Name="commission" ColumnName="commission" />
+          <ScalarProperty Name="portal_modules" ColumnName="portal_modules" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="dealer_code" ColumnName="dealer_code" />
+          <ScalarProperty Name="dealer_profile1" ColumnName="dealer_profile" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="physical_address" ColumnName="physical_address" />
+          <ScalarProperty Name="logo" ColumnName="logo" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+          <ScalarProperty Name="delear_name" ColumnName="delear_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="product_types">
+      <EntityTypeMapping TypeName="v360apiModel.product_types">
+        <MappingFragment StoreEntitySet="product_types">
+          <ScalarProperty Name="sort_order" ColumnName="sort_order" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="denomination" ColumnName="denomination" />
+          <ScalarProperty Name="price" ColumnName="price" />
+          <ScalarProperty Name="picture" ColumnName="picture" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="product_type" ColumnName="product_type" />
+          <ScalarProperty Name="service_type" ColumnName="service_type" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="service_types">
+      <EntityTypeMapping TypeName="v360apiModel.service_types">
+        <MappingFragment StoreEntitySet="service_types">
+          <ScalarProperty Name="sort_order" ColumnName="sort_order" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="picture" ColumnName="picture" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="service_description" ColumnName="service_description" />
+          <ScalarProperty Name="service_type" ColumnName="service_type" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="application_setting">
+      <EntityTypeMapping TypeName="v360apiModel.application_setting">
+        <MappingFragment StoreEntitySet="application_setting">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="setting_value" ColumnName="setting_value" />
+          <ScalarProperty Name="setting_name" ColumnName="setting_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="subscriptions">
+      <EntityTypeMapping TypeName="v360apiModel.subscription">
+        <MappingFragment StoreEntitySet="subscriptions">
+          <ScalarProperty Name="total_cost" ColumnName="total_cost" />
+          <ScalarProperty Name="run_time" ColumnName="run_time" />
+          <ScalarProperty Name="run_month" ColumnName="run_month" />
+          <ScalarProperty Name="run_day_of_the_week" ColumnName="run_day_of_the_week" />
+          <ScalarProperty Name="run_day" ColumnName="run_day" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="next_run_date" ColumnName="next_run_date" />
+          <ScalarProperty Name="last_run_date" ColumnName="last_run_date" />
+          <ScalarProperty Name="freq" ColumnName="freq" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="end_date" ColumnName="end_date" />
+          <ScalarProperty Name="start_date" ColumnName="start_date" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="subscription_name" ColumnName="subscription_name" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="subscription_recipients">
+      <EntityTypeMapping TypeName="v360apiModel.subscription_recipients">
+        <MappingFragment StoreEntitySet="subscription_recipients">
+          <ScalarProperty Name="subscription_type" ColumnName="subscription_type" />
+          <ScalarProperty Name="cost" ColumnName="cost" />
+          <ScalarProperty Name="city_town" ColumnName="city_town" />
+          <ScalarProperty Name="date_issued" ColumnName="date_issued" />
+          <ScalarProperty Name="flexi_amount" ColumnName="flexi_amount" />
+          <ScalarProperty Name="product_type" ColumnName="product_type" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="name_of_recipient" ColumnName="name_of_recipient" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="mobile_number" ColumnName="mobile_number" />
+          <ScalarProperty Name="subscription" ColumnName="subscription" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="citytowns">
+      <EntityTypeMapping TypeName="v360apiModel.citytown">
+        <MappingFragment StoreEntitySet="citytowns">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="citytownname" ColumnName="citytownname" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="subscription_runs">
+      <EntityTypeMapping TypeName="v360apiModel.subscription_runs">
+        <MappingFragment StoreEntitySet="subscription_runs">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="number_failed" ColumnName="number_failed" />
+          <ScalarProperty Name="number_success" ColumnName="number_success" />
+          <ScalarProperty Name="total_transactions" ColumnName="total_transactions" />
+          <ScalarProperty Name="run_end_date" ColumnName="run_end_date" />
+          <ScalarProperty Name="run_start_date" ColumnName="run_start_date" />
+          <ScalarProperty Name="subscription" ColumnName="subscription" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="my_vouchers">
+      <EntityTypeMapping TypeName="v360apiModel.my_vouchers">
+        <MappingFragment StoreEntitySet="my_vouchers">
+          <ScalarProperty Name="customer" ColumnName="customer" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="expiry_date" ColumnName="expiry_date" />
+          <ScalarProperty Name="date_sold" ColumnName="date_sold" />
+          <ScalarProperty Name="date_purchased" ColumnName="date_purchased" />
+          <ScalarProperty Name="voucher_amount" ColumnName="voucher_amount" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="voucher_pin" ColumnName="voucher_pin" />
+          <ScalarProperty Name="serial_pin" ColumnName="serial_pin" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="bulk_purchase_items">
+      <EntityTypeMapping TypeName="v360apiModel.bulk_purchase_items">
+        <MappingFragment StoreEntitySet="bulk_purchase_items">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="voucher_pin" ColumnName="voucher_pin" />
+          <ScalarProperty Name="serial_pin" ColumnName="serial_pin" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="voucher" ColumnName="voucher" />
+          <ScalarProperty Name="bulk_purchase" ColumnName="bulk_purchase" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="bulk_purchases">
+      <EntityTypeMapping TypeName="v360apiModel.bulk_purchases">
+        <MappingFragment StoreEntitySet="bulk_purchases">
+          <ScalarProperty Name="purchase_type" ColumnName="purchase_type" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="document_type" ColumnName="document_type" />
+          <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+          <ScalarProperty Name="purchase_order_number" ColumnName="purchase_order_number" />
+          <ScalarProperty Name="company_name" ColumnName="company_name" />
+          <ScalarProperty Name="purchase_option" ColumnName="purchase_option" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="total" ColumnName="total" />
+          <ScalarProperty Name="total__tax" ColumnName="total__tax" />
+          <ScalarProperty Name="tax_rate" ColumnName="tax_rate" />
+          <ScalarProperty Name="sub_total_less_discount" ColumnName="sub_total_less_discount" />
+          <ScalarProperty Name="discount" ColumnName="discount" />
+          <ScalarProperty Name="sub_total" ColumnName="sub_total" />
+          <ScalarProperty Name="invoice_date" ColumnName="invoice_date" />
+          <ScalarProperty Name="invoice_number" ColumnName="invoice_number" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="billing_address" ColumnName="billing_address" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="purchase_date" ColumnName="purchase_date" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="portal_modules">
+      <EntityTypeMapping TypeName="v360apiModel.portal_modules">
+        <MappingFragment StoreEntitySet="portal_modules">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="slug" ColumnName="slug" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="module_name" ColumnName="module_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="portal_roles">
+      <EntityTypeMapping TypeName="v360apiModel.portal_roles">
+        <MappingFragment StoreEntitySet="portal_roles">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="role_name" ColumnName="role_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="portal_users">
+      <EntityTypeMapping TypeName="v360apiModel.portal_users">
+        <MappingFragment StoreEntitySet="portal_users">
+          <ScalarProperty Name="last_login" ColumnName="last_login" />
+          <ScalarProperty Name="date_added" ColumnName="date_added" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="role" ColumnName="role" />
+          <ScalarProperty Name="mobile_number" ColumnName="mobile_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="notification_templates">
+      <EntityTypeMapping TypeName="v360apiModel.notification_templates">
+        <MappingFragment StoreEntitySet="notification_templates">
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="content" ColumnName="content" />
+          <ScalarProperty Name="subject" ColumnName="subject" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="top_up_logs">
+      <EntityTypeMapping TypeName="v360apiModel.top_up_logs">
+        <MappingFragment StoreEntitySet="top_up_logs">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="response" ColumnName="response" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="top_up_option" ColumnName="top_up_option" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="voucher_pin" ColumnName="voucher_pin" />
+          <ScalarProperty Name="serial_pin" ColumnName="serial_pin" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="recipient" ColumnName="recipient" />
+          <ScalarProperty Name="log_time" ColumnName="log_time" />
+          <ScalarProperty Name="user" ColumnName="user" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="commission_types">
+      <EntityTypeMapping TypeName="v360apiModel.commission_types">
+        <MappingFragment StoreEntitySet="commission_types">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="commission" ColumnName="commission" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="bulk_line_items">
+      <EntityTypeMapping TypeName="v360apiModel.bulk_line_items">
+        <MappingFragment StoreEntitySet="bulk_line_items">
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="product_type" ColumnName="product_type" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="tax" ColumnName="tax" />
+          <ScalarProperty Name="discount" ColumnName="discount" />
+          <ScalarProperty Name="unit_price" ColumnName="unit_price" />
+          <ScalarProperty Name="qty" ColumnName="qty" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="bulk_purcahse" ColumnName="bulk_purcahse" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="legal_entity_types">
+      <EntityTypeMapping TypeName="v360apiModel.legal_entity_types">
+        <MappingFragment StoreEntitySet="legal_entity_types">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="system_reports">
+      <EntityTypeMapping TypeName="v360apiModel.system_reports">
+        <MappingFragment StoreEntitySet="system_reports">
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="authorized_portal_roles" ColumnName="authorized_portal_roles" />
+          <ScalarProperty Name="authorized_portal_modules" ColumnName="authorized_portal_modules" />
+          <ScalarProperty Name="report_type" ColumnName="report_type" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="sort_order" ColumnName="sort_order" />
+          <ScalarProperty Name="query" ColumnName="query" />
+          <ScalarProperty Name="report_description" ColumnName="report_description" />
+          <ScalarProperty Name="report_name" ColumnName="report_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="gl_setups">
+      <EntityTypeMapping TypeName="v360apiModel.gl_setups">
+        <MappingFragment StoreEntitySet="gl_setups">
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="amount_query" ColumnName="amount_query" />
+          <ScalarProperty Name="credit_debit" ColumnName="credit_debit" />
+          <ScalarProperty Name="gl_code" ColumnName="gl_code" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="transaction_types">
+      <EntityTypeMapping TypeName="v360apiModel.transaction_types">
+        <MappingFragment StoreEntitySet="transaction_types">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="sql_query" ColumnName="sql_query" />
+          <ScalarProperty Name="applicable_gl_posting" ColumnName="applicable_gl_posting" />
+          <ScalarProperty Name="debit_credit" ColumnName="debit_credit" />
+          <ScalarProperty Name="payment_type" ColumnName="payment_type" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="purchase_types">
+      <EntityTypeMapping TypeName="v360apiModel.purchase_types">
+        <MappingFragment StoreEntitySet="purchase_types">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="authorized_roles" ColumnName="authorized_roles" />
+          <ScalarProperty Name="sort_order" ColumnName="sort_order" />
+          <ScalarProperty Name="asp_view" ColumnName="asp_view" />
+          <ScalarProperty Name="slug" ColumnName="slug" />
+          <ScalarProperty Name="display_end_display" ColumnName="display_end_display" />
+          <ScalarProperty Name="purchase_type_name" ColumnName="purchase_type_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="virtual_line_items">
+      <EntityTypeMapping TypeName="v360apiModel.virtual_line_items">
+        <MappingFragment StoreEntitySet="virtual_line_items">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="serial_end" ColumnName="serial_end" />
+          <ScalarProperty Name="serial_start" ColumnName="serial_start" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="tax" ColumnName="tax" />
+          <ScalarProperty Name="discount" ColumnName="discount" />
+          <ScalarProperty Name="unit_price" ColumnName="unit_price" />
+          <ScalarProperty Name="qty" ColumnName="qty" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="product_type" ColumnName="product_type" />
+          <ScalarProperty Name="bulk_purcahse" ColumnName="bulk_purcahse" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="virtual_purchases">
+      <EntityTypeMapping TypeName="v360apiModel.virtual_purchases">
+        <MappingFragment StoreEntitySet="virtual_purchases">
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="child_data" ColumnName="child_data" />
+          <ScalarProperty Name="child_module" ColumnName="child_module" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="total" ColumnName="total" />
+          <ScalarProperty Name="total__tax" ColumnName="total__tax" />
+          <ScalarProperty Name="tax_rate" ColumnName="tax_rate" />
+          <ScalarProperty Name="sub_total_less_discount" ColumnName="sub_total_less_discount" />
+          <ScalarProperty Name="discount" ColumnName="discount" />
+          <ScalarProperty Name="sub_total" ColumnName="sub_total" />
+          <ScalarProperty Name="invoice_date" ColumnName="invoice_date" />
+          <ScalarProperty Name="invoice_number" ColumnName="invoice_number" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+          <ScalarProperty Name="purchase_order_number" ColumnName="purchase_order_number" />
+          <ScalarProperty Name="company_name" ColumnName="company_name" />
+          <ScalarProperty Name="billing_address" ColumnName="billing_address" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="purchase_date" ColumnName="purchase_date" />
+          <ScalarProperty Name="purchase_type" ColumnName="purchase_type" />
+          <ScalarProperty Name="purchase_option" ColumnName="purchase_option" />
+          <ScalarProperty Name="dealer" ColumnName="dealer" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="document_type" ColumnName="document_type" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

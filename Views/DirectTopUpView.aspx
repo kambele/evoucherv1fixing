@@ -1,0 +1,192 @@
+﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="DirectTopUpView.aspx.vb" Inherits="evoucherv1.DirectTopUpView" %>
+
+
+<div class="row">
+    <div class=" col-md-4">
+
+
+        <div class="card report-card">
+            <div class="card-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-8">
+                        <p class="text-dark font-weight-semibold font-14">Available Balance</p>
+                        <h3 class="my-3">
+                            <% Try
+                            %>N$ <%=customer.balance.Value.ToString("N2") %><%
+                                                                                Catch ex As Exception
+
+                                                                                End Try %>
+                        </h3>
+                    </div>
+                    <div class="col-4 align-self-center">
+                        <div class="report-main-icon bg-light-alt">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users align-self-center icon-dual-pink icon-lg">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end card-body-->
+        </div>
+        <div class="card report-card">
+            <div class="card-body">
+                <label>Enter Service type</label>
+                <br />
+                <select required="required" id="RechargeST" class="form-control" onchange="getPoS();">
+                    <option>--Select Service Type--</option>
+                    <%
+                        For Each t In Data.service_types.Where(Function(f) f.status = "Active")
+                    %>
+                    <option value="<%=t.id.ToString %>"><%=t.service_type %></option>
+
+                    <%
+                        Next
+
+
+                    %>
+                </select>
+
+                <%
+                    If customer.balance >= 10 Then
+                %>
+                <span class="badge badge-info"><%=Helper.GetApplicationSetting("Guide Select Product Type - Insufficient Balance") %></span>
+                <%
+                    End If
+
+                %>
+
+                <script>
+                    function getPoS() {
+                        $.get("Ajax?action=getPoSRecharge&serviceType=" + document.getElementById("RechargeST").value + "&tab=pos", function (data, status) {
+                            $("#getPoSRecharge").empty().append(data);
+
+                        });
+                    }
+                </script>
+                <div id="getPoSRecharge">
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+    <div class="col-md-8" id="cartRecharge">
+        <div class="card">
+            <div class="card-body">
+
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <td>Product Type</td>
+                            <td>Mobile Number</td>
+                            <td>Amount</td>
+                            <td>Option</td>
+                            <td></td>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cartRechargeItems" class="table-striped">
+
+                        <%
+                            Dim qty = CInt(Session("qty"))
+                            Dim total = 0
+                            For i = 1 To qty
+
+                                Try
+
+
+
+                                    Dim ptid = CInt(Session("productType" & i.ToString))
+                                    Dim pt = Data.product_types.Where(Function(f) f.id = ptid).First
+
+                                    If pt.id <> 9 Then
+                                        Session("Amount" & i.ToString) = pt.price
+                                    End If
+                                    total = total + Double.Parse(Session("Amount" & i.ToString))
+                        %>
+                        <tr>
+                            <td class="label-point-of-sale"><%=pt.product_type %></td>
+
+                            <td class="label-point-of-sale"><%=Session("MSISDN" & i.ToString) %></td>
+
+                            <td class="label-point-of-sale"><%=Session("Amount" & i.ToString) %></td>
+                            <td class="label-point-of-sale"><% If Session("Type" & i.ToString) = "1" Then %>Direct Top Up<% ElseIf Session("Type" & i.ToString) = "2" Then %>Send Voucher PIN to SMS<% End If %></td>
+                            <td class="label-point-of-sale">
+                                <button type="button" onclick="removeRechargeItem('<%=i.ToString %>');" class="btn btn-danger">Remove</button>
+                                <script>
+                                    function removeRechargeItem(index) {
+                                        $.get("Ajax?action=removeRechargeItem&index=" + index + "&tab=pos", function (data, status) {
+                                            $("#cartRecharge").empty().append(data);
+                                            calculateTotal();
+                                        });
+                                    }
+                                </script>
+                            </td>
+                        </tr>
+                        <%
+                                Catch ex As Exception
+
+                                End Try
+                            Next
+                        %>
+                    </tbody>
+                    <tfoot>
+                        <%
+                            If Helper.CheckBalance(customer, total) Then
+                        %>
+
+                        <tr>
+                            <td colspan="5">
+                                <%=Helper.GetApplicationSetting("Label - Insufficient Fund") %>
+                            </td>
+                        </tr>
+                        <%
+                            End If
+                        %>
+                        <tr>
+                            <td colspan="4" class="payment-title">Total</td>
+                            <td>
+                                <h3 class="my-3">N$ <%=total %></h3>
+                            </td>
+                        </tr>
+
+
+
+                        <%
+                            If total > 0 And Not Helper.CheckBalance(customer, total) Then
+
+                        %>
+
+                        <tr>
+                            <td colspan="5">
+                                <form id="PurchaseRecharges" action="PostAjax/" method="post" onsubmit="event.preventDefault(); return postFormAjax3(this,'You are about purchase recharge(s) of N$ <%=total %> from your wallet balance','Are you sure?','Yes, Purchase');">
+                                    <input type="hidden" name="page" value="purchase-recharges" />
+                                    <input type="hidden" value="<%=HttpContext.Current.Request.Url.AbsoluteUri %>" name="return_url" />
+                                    <input type="hidden" value="pos" name="tab" />
+                                    <button type="submit" class="btn btn-primary">
+                                        Purchase
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+                        <%
+                            End If
+                        %>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+    $(".table").dataTable({
+        "destroy": true
+    });
+</script>

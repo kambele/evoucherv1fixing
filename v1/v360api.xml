@@ -1,0 +1,100 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+v360api
+</name>
+</assembly>
+<members>
+<member name="M:v360api.Json.Parse(System.String)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XDocument"/> from a JSON literal
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <returns><see cref="T:System.Xml.Linq.XDocument"/>
+ An <see cref="T:System.Xml.Linq.XDocument"/> populated from the string that contains JSON.</returns>
+</member>
+<member name="M:v360api.Json.ParseValue(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.</remarks>
+</member>
+<member name="M:v360api.Json.ParseObject(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is an Object
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.</remarks>
+</member>
+<member name="M:v360api.Json.ParseArray(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is an array
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.</remarks>
+</member>
+<member name="M:v360api.Json.ParseString(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is a String
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.
+ 3. The parser deviates from ECMA-404 by not checking for "\u" followed by 4 hexadecimal characters as an escape character</remarks>
+</member>
+<member name="M:v360api.Json.ParseNumber(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is a number
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.
+ 3. The parser deviates from ECMA-404 by checking for an optional unary positive sign operator</remarks>
+</member>
+<member name="M:v360api.Json.ParseBoolean(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is a boolean
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.
+ 3. The parser deviates from ECMA-404 by ignoring the casing</remarks>
+</member>
+<member name="M:v360api.Json.ParseNull(System.String,System.Int32@)">
+ <summary>
+ Creates a new <see cref="T:System.Xml.Linq.XElement"/> from a JSON literal at given index where the expected JSON type is the literal "null"
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the parsing will begin.</param>
+ <returns>An <see cref="T:System.Xml.Linq.XElement"/> populated from the string that contains JSON.</returns>
+ <remarks>1. <paramref name="index"/> will increment if the parse is successful.
+ 2. Nothing will be returned if the parse is not successful.
+ 3. The parser deviates from ECMA-404 by ignoring the casing</remarks>
+</member>
+<member name="M:v360api.Json.SkipWhitespace(System.String,System.Int32)">
+ <summary>
+ Starting at a given index, skip any character that is whitespace
+ </summary>
+ <param name="source">A string that contains JSON.</param>
+ <param name="index">The position of the JSON where the whitespace check will begin</param>
+ <returns>An Integer where the first character of <paramref name="source"/>, starting at <paramref name="index"/>, is not whitespace.</returns>
+</member>
+</members>
+</doc>

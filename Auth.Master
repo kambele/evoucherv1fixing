@@ -1,0 +1,111 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Auth.Master.vb" Inherits="evoucherv1.Auth" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8" />
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- App css -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/jquery-ui.min.css" rel="stylesheet">
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+
+    <%--  <style type="text/css">
+        .auth-bg {
+            background-image: url(assets/login.jpg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+    </style>--%>
+</head>
+
+<body class="bg-card">
+    <script src="<%= ResolveUrl("~/Scripts/page-alert.js") %>"></script>
+    <form runat="server">
+
+        <div class="container-fluid">
+            <!-- Log In page -->
+            <div class="row vh-100">
+                <div class="col-lg-3 pr-0">
+                    <div class="auth-page">
+                        <div class="card mb-0 shadow-none h-100">
+                            <div class="card-body">
+
+                                <div class="card-body">
+
+                                    <div class="mb-5">
+                                        <a href="Home.aspx" class="logo logo-admin">
+                                            <img src="image-logo.png" alt="logo" class="my-3" >
+                                        </a>
+                                    </div>
+                                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                                    </asp:ContentPlaceHolder>
+                                </div>
+
+                                <div class="mt-3 text-center">
+                                    &copy; <%=Date.Now.Year %> <%=Helper.GetApplicationSetting("Site Name") %> <span class="text-muted d-none d-sm-inline-block float-right">  <%=Helper.GetApplicationSetting("Site Designer") %></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 p-0 h-100vh d-flex justify-content-center auth-bg">
+                    <div class="accountbg d-flex align-items-center">
+                        <div class="account-title text-center text-white" runat="server">
+                            <img src="image-logo-lg.png" alt="" >
+                            <h4 class="mt-3 text-white">Welcome To <span class="text-warning"><%=Helper.GetApplicationSetting("Site Name") %></span> </h4>
+                            <h1 class="text-white">Let's Get Started</h1>
+                            <p class="font-18 mt-3"><%=Helper.GetApplicationSetting("Site Slogan") %></p>
+                            <div class="border w-25 mx-auto border-warning"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+
+   
+    <!-- jQuery  -->
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="../assets/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="../assets/js/metismenu.min.js"></script>
+    <script src="../assets/js/waves.js"></script>
+    <script src="../assets/js/feather.min.js"></script>
+    <script src="../assets/js/jquery.slimscroll.min.js"></script>
+
+    <script src="../assets/js/app.js"></script>
+    <%If not Session("SweetStatus") Is Nothing Then
+    %>
+    <script>
+
+        document.onreadystatechange = function () {
+            if (document.readyState == "complete") {
+                showPageAlert(<%= System.Web.HttpUtility.JavaScriptStringEncode(Convert.ToString(Session("SweetMessage")), True) %>);
+            }
+        }
+
+    </script>
+    <%
+            Session.Remove("SweetStatus")
+            Session.Remove("SweetMessage")
+        End If %>
+</body>
+
+</html>

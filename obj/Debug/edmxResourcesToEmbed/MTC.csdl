@@ -1,0 +1,673 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="eVoucherModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="address">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="msisdn" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="address1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="city" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="state" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="country" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="postal_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="is_default" Type="Boolean" />
+    <NavigationProperty Name="customer" Relationship="Self.FK_addresses_customers" FromRole="addresses" ToRole="customers" />
+  </EntityType>
+  <EntityType Name="customer_status">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="customer_status1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="customers" Relationship="Self.FK_customers_customer_status" FromRole="customer_status" ToRole="customers" />
+  </EntityType>
+  <EntityType Name="customer">
+    <Key>
+      <PropertyRef Name="msisdn" />
+    </Key>
+    <Property Name="msisdn" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="first_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="id_number" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="commission" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="balance" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="status" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="photo" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="created_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="updated_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="customer_status_id" Type="Int64" />
+    <NavigationProperty Name="addresses" Relationship="Self.FK_addresses_customers" FromRole="customers" ToRole="addresses" />
+    <NavigationProperty Name="customer_status" Relationship="Self.FK_customers_customer_status" FromRole="customers" ToRole="customer_status" />
+    <NavigationProperty Name="payments" Relationship="Self.FK_payments_customers" FromRole="customers" ToRole="payments" />
+    <NavigationProperty Name="sessions" Relationship="Self.FK_sessions_customers" FromRole="customers" ToRole="sessions" />
+    <Property Name="login_attempts" Type="Int32" Nullable="false" />
+    <Property Name="last_login" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="vouchers" Relationship="eVoucherModel.FK_vouchers_customers" FromRole="customer" ToRole="voucher" />
+    <Property Name="force_password_change" Type="Boolean" Nullable="false" />
+    <Property Name="language" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_created" Type="DateTime" Precision="0" />
+    <Property Name="number_of_sales" Type="Int32" Nullable="false" />
+    <Property Name="first_sale" Type="Boolean" Nullable="false" />
+    <Property Name="first_deposit" Type="Boolean" Nullable="false" />
+    <Property Name="commission_rate" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <NavigationProperty Name="customer_users" Relationship="eVoucherModel.FK_customer_users_customers" FromRole="customer" ToRole="customer_users" />
+  </EntityType>
+  <EntityType Name="menu">
+    <Key>
+      <PropertyRef Name="menu_id" />
+    </Key>
+    <Property Name="menu_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="parent_menu_id" Type="Int64" />
+    <Property Name="registered" Type="Boolean" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="request_code" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_cost" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="condition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="display_success" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="display_failure" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="data_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="update_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_get" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_post" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="created_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="updated_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="menus1" Relationship="Self.FK_menus_menus" FromRole="menus" ToRole="menus1" />
+    <NavigationProperty Name="menu1" Relationship="Self.FK_menus_menus" FromRole="menus1" ToRole="menus" />
+    <Property Name="ussd_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="request_definition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="input_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="exit_menu_id" Type="Int64" />
+    <NavigationProperty Name="menus11" Relationship="eVoucherModel.FK_menus_menus1" FromRole="menu" ToRole="menu1" />
+    <NavigationProperty Name="menu2" Relationship="eVoucherModel.FK_menus_menus1" FromRole="menu1" ToRole="menu" />
+    <Property Name="home_menu_id" Type="Int64" />
+    <NavigationProperty Name="menus12" Relationship="eVoucherModel.FK_menus_menus2" FromRole="menu" ToRole="menu1" />
+    <NavigationProperty Name="menu3" Relationship="eVoucherModel.FK_menus_menus2" FromRole="menu1" ToRole="menu" />
+    <Property Name="display_condition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="payment_channels">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="payment_channel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="payments" Relationship="Self.FK_payments_payment_channels" FromRole="payment_channels" ToRole="payments" />
+  </EntityType>
+  <EntityType Name="payment_status">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="payment_status1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="payments" Relationship="Self.FK_payments_payment_status" FromRole="payment_status" ToRole="payments" />
+  </EntityType>
+  <EntityType Name="payment_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="payment_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="debit_credit" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+    <NavigationProperty Name="payments" Relationship="Self.FK_payments_payment_types" FromRole="payment_types" ToRole="payments" />
+  </EntityType>
+  <EntityType Name="payment">
+    <Key>
+      <PropertyRef Name="payment_id" />
+    </Key>
+    <Property Name="payment_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="msisdn" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="payment_type_id" Type="Int64" />
+    <Property Name="transaction_date" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="transaction_amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="reference" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="payment_channel_id" Type="Int64" />
+    <Property Name="trace_identifier" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="recharge_option_id" Type="Int64" />
+    <Property Name="ticket_number" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="payment_status_id" Type="Int64" />
+    <Property Name="balance" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="commission" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="created_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="updated_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="customer" Relationship="Self.FK_payments_customers" FromRole="payments" ToRole="customers" />
+    <NavigationProperty Name="payment_channels" Relationship="Self.FK_payments_payment_channels" FromRole="payments" ToRole="payment_channels" />
+    <NavigationProperty Name="payment_status" Relationship="Self.FK_payments_payment_status" FromRole="payments" ToRole="payment_status" />
+    <NavigationProperty Name="payment_types" Relationship="Self.FK_payments_payment_types" FromRole="payments" ToRole="payment_types" />
+    <NavigationProperty Name="recharge_options" Relationship="Self.FK_payments_recharge_options" FromRole="payments" ToRole="recharge_options" />
+    <Property Name="originTransactionID" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="top_up_option" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="serial_pin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_pin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_status" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="commission_rate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="recent_sales" Type="Int32" />
+    <Property Name="commission_amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="branch" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="is_gl_posted" Type="Boolean" Nullable="false" />
+    <Property Name="post_request" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="post_response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="post_datetime" Type="DateTime" Precision="0" />
+    <Property Name="post_success" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="recharge_options">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="recharge_option" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="amount" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="payments" Relationship="Self.FK_payments_recharge_options" FromRole="recharge_options" ToRole="payments" />
+  </EntityType>
+  <EntityType Name="session">
+    <Key>
+      <PropertyRef Name="session_id" />
+    </Key>
+    <Property Name="session_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="msisdn" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="menu_id" Type="Int64" />
+    <Property Name="request_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_msg" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="created_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="updated_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="customer" Relationship="Self.FK_sessions_customers" FromRole="sessions" ToRole="customers" />
+    <Property Name="success" Type="Boolean" Nullable="false" />
+    <Property Name="session_input" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <Association Name="FK_addresses_customers">
+    <End Role="customers" Type="Self.customer" Multiplicity="0..1" />
+    <End Role="addresses" Type="Self.address" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customers">
+        <PropertyRef Name="msisdn" />
+      </Principal>
+      <Dependent Role="addresses">
+        <PropertyRef Name="msisdn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_customers_customer_status">
+    <End Role="customer_status" Type="Self.customer_status" Multiplicity="0..1" />
+    <End Role="customers" Type="Self.customer" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customer_status">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="customers">
+        <PropertyRef Name="customer_status_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_payments_customers">
+    <End Role="customers" Type="Self.customer" Multiplicity="1" />
+    <End Role="payments" Type="Self.payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customers">
+        <PropertyRef Name="msisdn" />
+      </Principal>
+      <Dependent Role="payments">
+        <PropertyRef Name="msisdn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_sessions_customers">
+    <End Role="customers" Type="Self.customer" Multiplicity="0..1" />
+    <End Role="sessions" Type="Self.session" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customers">
+        <PropertyRef Name="msisdn" />
+      </Principal>
+      <Dependent Role="sessions">
+        <PropertyRef Name="msisdn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_menus_menus">
+    <End Role="menus" Type="Self.menu" Multiplicity="0..1" />
+    <End Role="menus1" Type="Self.menu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="menus">
+        <PropertyRef Name="menu_id" />
+      </Principal>
+      <Dependent Role="menus1">
+        <PropertyRef Name="parent_menu_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_payments_payment_channels">
+    <End Role="payment_channels" Type="Self.payment_channels" Multiplicity="0..1" />
+    <End Role="payments" Type="Self.payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="payment_channels">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="payments">
+        <PropertyRef Name="payment_channel_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_payments_payment_status">
+    <End Role="payment_status" Type="Self.payment_status" Multiplicity="0..1" />
+    <End Role="payments" Type="Self.payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="payment_status">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="payments">
+        <PropertyRef Name="payment_status_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_payments_payment_types">
+    <End Role="payment_types" Type="Self.payment_types" Multiplicity="0..1" />
+    <End Role="payments" Type="Self.payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="payment_types">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="payments">
+        <PropertyRef Name="payment_type_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_payments_recharge_options">
+    <End Role="recharge_options" Type="Self.recharge_options" Multiplicity="0..1" />
+    <End Role="payments" Type="Self.payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="recharge_options">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="payments">
+        <PropertyRef Name="recharge_option_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="eVoucherEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="addresses" EntityType="Self.address" />
+    <EntitySet Name="customer_status" EntityType="Self.customer_status" />
+    <EntitySet Name="customers" EntityType="Self.customer" />
+    <EntitySet Name="menus" EntityType="Self.menu" />
+    <EntitySet Name="payment_channels" EntityType="Self.payment_channels" />
+    <EntitySet Name="payment_status" EntityType="Self.payment_status" />
+    <EntitySet Name="payment_types" EntityType="Self.payment_types" />
+    <EntitySet Name="payments" EntityType="Self.payment" />
+    <EntitySet Name="recharge_options" EntityType="Self.recharge_options" />
+    <EntitySet Name="sessions" EntityType="Self.session" />
+    <AssociationSet Name="FK_addresses_customers" Association="Self.FK_addresses_customers">
+      <End Role="customers" EntitySet="customers" />
+      <End Role="addresses" EntitySet="addresses" />
+    </AssociationSet>
+    <AssociationSet Name="FK_customers_customer_status" Association="Self.FK_customers_customer_status">
+      <End Role="customer_status" EntitySet="customer_status" />
+      <End Role="customers" EntitySet="customers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_payments_customers" Association="Self.FK_payments_customers">
+      <End Role="customers" EntitySet="customers" />
+      <End Role="payments" EntitySet="payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_sessions_customers" Association="Self.FK_sessions_customers">
+      <End Role="customers" EntitySet="customers" />
+      <End Role="sessions" EntitySet="sessions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_menus_menus" Association="Self.FK_menus_menus">
+      <End Role="menus" EntitySet="menus" />
+      <End Role="menus1" EntitySet="menus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_payments_payment_channels" Association="Self.FK_payments_payment_channels">
+      <End Role="payment_channels" EntitySet="payment_channels" />
+      <End Role="payments" EntitySet="payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_payments_payment_status" Association="Self.FK_payments_payment_status">
+      <End Role="payment_status" EntitySet="payment_status" />
+      <End Role="payments" EntitySet="payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_payments_payment_types" Association="Self.FK_payments_payment_types">
+      <End Role="payment_types" EntitySet="payment_types" />
+      <End Role="payments" EntitySet="payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_payments_recharge_options" Association="Self.FK_payments_recharge_options">
+      <End Role="recharge_options" EntitySet="recharge_options" />
+      <End Role="payments" EntitySet="payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_menus_menus1" Association="eVoucherModel.FK_menus_menus1">
+      <End Role="menu" EntitySet="menus" />
+      <End Role="menu1" EntitySet="menus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_menus_menus2" Association="eVoucherModel.FK_menus_menus2">
+      <End Role="menu" EntitySet="menus" />
+      <End Role="menu1" EntitySet="menus" />
+    </AssociationSet>
+    <EntitySet Name="vouchers" EntityType="eVoucherModel.voucher" />
+    <AssociationSet Name="FK_vouchers_customers" Association="eVoucherModel.FK_vouchers_customers">
+      <End Role="customer" EntitySet="customers" />
+      <End Role="voucher" EntitySet="vouchers" />
+    </AssociationSet>
+    <EntitySet Name="voucher_types" EntityType="eVoucherModel.voucher_types" />
+    <AssociationSet Name="FK_vouchers_voucher_types" Association="eVoucherModel.FK_vouchers_voucher_types">
+      <End Role="voucher_types" EntitySet="voucher_types" />
+      <End Role="voucher" EntitySet="vouchers" />
+    </AssociationSet>
+    <EntitySet Name="settings" EntityType="eVoucherModel.setting" />
+    <FunctionImport Name="GetStatistics" ReturnType="Collection(eVoucherModel.GetStatistics_Result)">
+      <Parameter Name="start" Mode="In" Type="DateTime" />
+      <Parameter Name="end" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetStatisticDates" ReturnType="Collection(DateTime)">
+      <Parameter Name="start" Mode="In" Type="DateTime" />
+      <Parameter Name="end" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetStatisticChannel" ReturnType="Collection(eVoucherModel.GetStatisticChannel_Result)">
+      <Parameter Name="start" Mode="In" Type="DateTime" />
+      <Parameter Name="end" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <EntitySet Name="workflows" EntityType="eVoucherModel.workflow" />
+    <EntitySet Name="roles" EntityType="eVoucherModel.role" />
+    <EntitySet Name="users" EntityType="eVoucherModel.user" />
+    <EntitySet Name="customer_users" EntityType="eVoucherModel.customer_users" />
+    <AssociationSet Name="FK_customer_users_customers" Association="eVoucherModel.FK_customer_users_customers">
+      <End Role="customer" EntitySet="customers" />
+      <End Role="customer_users" EntitySet="customer_users" />
+    </AssociationSet>
+    <EntitySet Name="apis" EntityType="eVoucherModel.api" />
+    <FunctionImport Name="getVoucher" ReturnType="Collection(Int64)">
+      <Parameter Name="denomation" Mode="In" Type="String" />
+      <Parameter Name="voucherType" Mode="In" Type="Int64" />
+      <Parameter Name="aweh" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="product_types" EntityType="eVoucherModel.product_types" />
+    <EntitySet Name="service_types" EntityType="eVoucherModel.service_types" />
+  </EntityContainer>
+  <Association Name="FK_menus_menus1">
+    <End Type="eVoucherModel.menu" Role="menu" Multiplicity="0..1" />
+    <End Type="eVoucherModel.menu" Role="menu1" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="menu">
+        <PropertyRef Name="menu_id" />
+      </Principal>
+      <Dependent Role="menu1">
+        <PropertyRef Name="exit_menu_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_menus_menus2">
+    <End Type="eVoucherModel.menu" Role="menu" Multiplicity="0..1" />
+    <End Type="eVoucherModel.menu" Role="menu1" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="menu">
+        <PropertyRef Name="menu_id" />
+      </Principal>
+      <Dependent Role="menu1">
+        <PropertyRef Name="home_menu_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="voucher">
+    <Key>
+      <PropertyRef Name="voucher_id" />
+    </Key>
+    <Property Name="voucher_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="voucher_pin" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="serial_pin" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="denomination" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="denomination_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_expiry" Type="DateTime" Precision="3" />
+    <Property Name="msisdn" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="session_id" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="created_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="updated_by" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="delear" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="customer" Relationship="eVoucherModel.FK_vouchers_customers" FromRole="voucher" ToRole="customer" />
+    <Property Name="amount" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="voucher_type_id" Type="Int64" />
+    <NavigationProperty Name="voucher_types" Relationship="eVoucherModel.FK_vouchers_voucher_types" FromRole="voucher" ToRole="voucher_types" />
+  </EntityType>
+  <Association Name="FK_vouchers_customers">
+    <End Type="eVoucherModel.customer" Role="customer" Multiplicity="0..1" />
+    <End Type="eVoucherModel.voucher" Role="voucher" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customer">
+        <PropertyRef Name="msisdn" />
+      </Principal>
+      <Dependent Role="voucher">
+        <PropertyRef Name="msisdn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="voucher_types">
+    <Key>
+      <PropertyRef Name="voucher_type_id" />
+    </Key>
+    <Property Name="voucher_type_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="voucher_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_amount" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="voucher_features" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_picture" Type="Binary" MaxLength="Max" FixedLength="false" />
+    <Property Name="sort_order" Type="Int32" />
+    <Property Name="denomination_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="commission" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="vouchers" Relationship="eVoucherModel.FK_vouchers_voucher_types" FromRole="voucher_types" ToRole="voucher" />
+  </EntityType>
+  <Association Name="FK_vouchers_voucher_types">
+    <End Type="eVoucherModel.voucher_types" Role="voucher_types" Multiplicity="0..1" />
+    <End Type="eVoucherModel.voucher" Role="voucher" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="voucher_types">
+        <PropertyRef Name="voucher_type_id" />
+      </Principal>
+      <Dependent Role="voucher">
+        <PropertyRef Name="voucher_type_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="setting">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="setting_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="setting_value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <ComplexType Name="GetStatistics_Result">
+    <Property Type="DateTime" Name="Period" Nullable="true" />
+    <Property Type="Int32" Name="Number_of_Transactions" Nullable="true" />
+    <Property Type="String" Name="payment_type" Nullable="true" MaxLength="50" />
+    <Property Type="Decimal" Name="Amount" Nullable="true" Precision="19" />
+  </ComplexType>
+  <ComplexType Name="GetStatisticChannel_Result">
+    <Property Type="DateTime" Name="Period" Nullable="true" />
+    <Property Type="Int32" Name="Number_of_Transactions" Nullable="true" />
+    <Property Type="String" Name="payment_channel" Nullable="true" MaxLength="50" />
+    <Property Type="Decimal" Name="Amount" Nullable="true" Precision="19" />
+  </ComplexType>
+  <EntityType Name="workflow">
+    <Key>
+      <PropertyRef Name="workflow_id" />
+    </Key>
+    <Property Name="workflow_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="start_date" Type="DateTime" Precision="0" />
+    <Property Name="end_date" Type="DateTime" Precision="0" />
+    <Property Name="condition" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="data_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="update_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_post" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_get" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="is_email" Type="Boolean" />
+    <Property Name="is_sms" Type="Boolean" />
+    <Property Name="email_subject" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_content" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sms_content" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="is_active" Type="Boolean" Nullable="false" />
+    <Property Name="sms_to" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_to" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="role">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="is_sync" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="date_deleted" Type="DateTime" Precision="3" />
+    <Property Name="deleted_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="user">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="username" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="first_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="position" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="password" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="token" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="roles" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="is_active" Type="Boolean" />
+    <Property Name="last_login_date" Type="DateTime" Precision="0" />
+    <Property Name="login_attempts" Type="Int32" />
+    <Property Name="date_activated" Type="DateTime" Precision="0" />
+    <Property Name="force_password_change" Type="Boolean" />
+    <Property Name="is_admin" Type="Boolean" />
+    <Property Name="photo" Type="Int64" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="is_sync" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="date_deleted" Type="DateTime" Precision="3" />
+    <Property Name="deleted_by" Type="Int64" />
+    <Property Name="user_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="customer_users">
+    <Key>
+      <PropertyRef Name="customer_user_id" />
+    </Key>
+    <Property Name="customer_user_id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="msisdn" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="user_id" Type="Int64" Nullable="false" />
+    <Property Name="is_active" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="customer" Relationship="eVoucherModel.FK_customer_users_customers" FromRole="customer_users" ToRole="customer" />
+  </EntityType>
+  <Association Name="FK_customer_users_customers">
+    <End Type="eVoucherModel.customer" Role="customer" Multiplicity="1" />
+    <End Type="eVoucherModel.customer_users" Role="customer_users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="customer">
+        <PropertyRef Name="msisdn" />
+      </Principal>
+      <Dependent Role="customer_users">
+        <PropertyRef Name="msisdn" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="api">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="http_method" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="action_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_url" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_host" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_user_agent" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="accept" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="authorization" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="Int64" />
+    <Property Name="request_body" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sample_request" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sample_response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="accessibility" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="is_sync" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="date_deleted" Type="DateTime" Precision="3" />
+    <Property Name="deleted_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="product_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="service_type" Type="Int64" />
+    <Property Name="product_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="picture" Type="Int64" />
+    <Property Name="price" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="denomination" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sort_order" Type="Int32" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="service_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="service_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="service_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="picture" Type="Int64" />
+    <Property Name="sort_order" Type="Int32" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+</Schema>

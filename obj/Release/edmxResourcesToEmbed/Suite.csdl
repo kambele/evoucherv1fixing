@@ -1,0 +1,766 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="v360apiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="api_headers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="api" Type="Int64" />
+    <Property Name="parameter_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="parameter_value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="is_active" Type="Int64" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="api_requests">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="api" Type="Int64" />
+    <Property Name="parameter_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="data_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="mandatory_optional" Type="Int64" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="api_responses">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="api" Type="Int64" />
+    <Property Name="parameter_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="data_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="source_parameter_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="api_settings">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="api_transactions">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="channel" Type="Int64" />
+    <Property Name="api" Type="Int64" />
+    <Property Name="origin_id" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="transaction_date" Type="DateTime" Precision="0" />
+    <Property Name="origin_ip" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="origin_agent" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="origin_request" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="destination_url" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="destination_request" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="destination_response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="destination_content" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="origin_response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="authtoken" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_id" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="Int64" />
+    <Property Name="accept" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="branch" Type="Int64" />
+  </EntityType>
+  <EntityType Name="api">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="http_method" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="action_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_url" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_host" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="request_user_agent" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="Int64" />
+    <Property Name="request_body" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sample_request" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sample_response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="accept" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="authorization" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="accessibility" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="channel">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_person" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="physical_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="api_password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="api_auth_token" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityContainer Name="v360apiEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="api_headers" EntityType="Self.api_headers" />
+    <EntitySet Name="api_requests" EntityType="Self.api_requests" />
+    <EntitySet Name="api_responses" EntityType="Self.api_responses" />
+    <EntitySet Name="api_settings" EntityType="Self.api_settings" />
+    <EntitySet Name="api_transactions" EntityType="Self.api_transactions" />
+    <EntitySet Name="apis" EntityType="Self.api" />
+    <EntitySet Name="channels" EntityType="Self.channel" />
+    <EntitySet Name="dealer_profile" EntityType="v360apiModel.dealer_profile" />
+    <EntitySet Name="product_types" EntityType="v360apiModel.product_types" />
+    <EntitySet Name="service_types" EntityType="v360apiModel.service_types" />
+    <EntitySet Name="application_setting" EntityType="v360apiModel.application_setting" />
+    <EntitySet Name="subscriptions" EntityType="v360apiModel.subscription" />
+    <EntitySet Name="subscription_recipients" EntityType="v360apiModel.subscription_recipients" />
+    <EntitySet Name="citytowns" EntityType="v360apiModel.citytown" />
+    <EntitySet Name="subscription_runs" EntityType="v360apiModel.subscription_runs" />
+    <EntitySet Name="my_vouchers" EntityType="v360apiModel.my_vouchers" />
+    <EntitySet Name="bulk_purchase_items" EntityType="v360apiModel.bulk_purchase_items" />
+    <EntitySet Name="bulk_purchases" EntityType="v360apiModel.bulk_purchases" />
+    <EntitySet Name="portal_modules" EntityType="v360apiModel.portal_modules" />
+    <EntitySet Name="portal_roles" EntityType="v360apiModel.portal_roles" />
+    <EntitySet Name="portal_users" EntityType="v360apiModel.portal_users" />
+    <EntitySet Name="notification_templates" EntityType="v360apiModel.notification_templates" />
+    <EntitySet Name="top_up_logs" EntityType="v360apiModel.top_up_logs" />
+    <EntitySet Name="commission_types" EntityType="v360apiModel.commission_types" />
+    <EntitySet Name="bulk_line_items" EntityType="v360apiModel.bulk_line_items" />
+    <EntitySet Name="legal_entity_types" EntityType="v360apiModel.legal_entity_types" />
+    <EntitySet Name="system_reports" EntityType="v360apiModel.system_reports" />
+    <EntitySet Name="gl_setups" EntityType="v360apiModel.gl_setups" />
+    <EntitySet Name="transaction_types" EntityType="v360apiModel.transaction_types" />
+    <EntitySet Name="purchase_types" EntityType="v360apiModel.purchase_types" />
+    <EntitySet Name="virtual_line_items" EntityType="v360apiModel.virtual_line_items" />
+    <EntitySet Name="virtual_purchases" EntityType="v360apiModel.virtual_purchases" />
+  </EntityContainer>
+  <EntityType Name="dealer_profile">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="delear_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_person" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="logo" Type="Int32" />
+    <Property Name="physical_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="dealer_profile1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="dealer_code" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="first_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="portal_modules" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="commission" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="commission_type" Type="Int64" />
+    <Property Name="entity" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="registered_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="registration_no" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="representative_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="type_of_legal_entity" Type="Int64" />
+    <Property Name="country_of_registration_" Type="Int64" />
+    <Property Name="type_of_business" Type="Int64" />
+    <Property Name="registered_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="operating_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="town" Type="Int64" />
+    <Property Name="number_of_employees" Type="Int32" />
+    <Property Name="company_registration_documents" Type="Int64" />
+    <Property Name="request_letter_on_company_letterhead" Type="Int64" />
+    <Property Name="directors_id" Type="Int64" />
+    <Property Name="branches_" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="application_status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="api_username" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_password" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="api_auth_token" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="is_api_active" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="api_channel" Type="Int64" />
+    <Property Name="registry_client_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="authorized_apis" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="product_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="service_type" Type="Int64" />
+    <Property Name="product_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="picture" Type="Int64" />
+    <Property Name="price" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="denomination" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="sort_order" Type="Int32" />
+  </EntityType>
+  <EntityType Name="service_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="service_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="service_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="picture" Type="Int64" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="sort_order" Type="Int32" />
+  </EntityType>
+  <EntityType Name="application_setting">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="setting_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="setting_value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="subscription">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="subscription_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="start_date" Type="DateTime" Precision="0" />
+    <Property Name="end_date" Type="DateTime" Precision="0" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="freq" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_run_date" Type="DateTime" Precision="0" />
+    <Property Name="next_run_date" Type="DateTime" Precision="0" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="run_day" Type="Int32" />
+    <Property Name="run_day_of_the_week" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="run_month" Type="Int32" />
+    <Property Name="run_time" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="total_cost" Type="Decimal" Precision="18" Scale="2" />
+  </EntityType>
+  <EntityType Name="subscription_recipients">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="subscription" Type="Int64" />
+    <Property Name="mobile_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="name_of_recipient" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="title" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="product_type" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="flexi_amount" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="date_issued" Type="DateTime" Precision="0" />
+    <Property Name="city_town" Type="Int64" />
+    <Property Name="cost" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="subscription_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="citytown">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="citytownname" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="subscription_runs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="subscription" Type="Int64" />
+    <Property Name="run_start_date" Type="DateTime" Precision="0" />
+    <Property Name="run_end_date" Type="DateTime" Precision="0" />
+    <Property Name="total_transactions" Type="Int32" />
+    <Property Name="number_success" Type="Int32" />
+    <Property Name="number_failed" Type="Int32" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="my_vouchers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="serial_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="date_purchased" Type="DateTime" Precision="0" />
+    <Property Name="date_sold" Type="DateTime" Precision="0" />
+    <Property Name="expiry_date" Type="DateTime" Precision="0" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="customer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="bulk_purchase_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="bulk_purchase" Type="Int64" />
+    <Property Name="voucher" Type="Int64" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="serial_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="bulk_purchases">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="purchase_date" Type="DateTime" Precision="0" />
+    <Property Name="first_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="billing_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="invoice_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="invoice_date" Type="DateTime" Precision="0" />
+    <Property Name="sub_total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="sub_total_less_discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="tax_rate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="total__tax" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="purchase_option" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="company_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="purchase_order_number" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_person" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="document_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="purchase_type" Type="Int64" />
+  </EntityType>
+  <EntityType Name="portal_modules">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="module_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="slug" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="portal_roles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="role_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="portal_users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="first_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="mobile_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="role" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="date_added" Type="DateTime" Precision="0" />
+    <Property Name="last_login" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="notification_templates">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="subject" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="content" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="top_up_logs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="user" Type="Int64" />
+    <Property Name="log_time" Type="DateTime" Precision="0" />
+    <Property Name="recipient" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="serial_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="voucher_pin" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="top_up_option" Type="Int64" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="response" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="commission_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="commission" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="bulk_line_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="bulk_purcahse" Type="Int64" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="qty" Type="Int32" />
+    <Property Name="unit_price" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="tax" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="product_type" Type="Int64" />
+    <Property Name="status" Type="Int64" />
+  </EntityType>
+  <EntityType Name="legal_entity_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="system_reports">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="report_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="report_description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sort_order" Type="Int32" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="report_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="authorized_portal_modules" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="authorized_portal_roles" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="Int64" />
+  </EntityType>
+  <EntityType Name="gl_setups">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="gl_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="credit_debit" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="amount_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="transaction_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="payment_type" Type="Int64" />
+    <Property Name="debit_credit" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="applicable_gl_posting" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sql_query" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="purchase_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="purchase_type_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="display_end_display" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="slug" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="asp_view" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="sort_order" Type="Int32" />
+    <Property Name="authorized_roles" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="virtual_line_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="bulk_purcahse" Type="Int64" />
+    <Property Name="product_type" Type="Int64" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="qty" Type="Int32" />
+    <Property Name="unit_price" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="tax" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="status" Type="Int64" />
+    <Property Name="serial_start" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="serial_end" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+  <EntityType Name="virtual_purchases">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="document_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="dealer" Type="Int64" />
+    <Property Name="purchase_option" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="purchase_type" Type="Int64" />
+    <Property Name="purchase_date" Type="DateTime" Precision="0" />
+    <Property Name="first_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="last_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="billing_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="company_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="purchase_order_number" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_person" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="email_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="invoice_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="invoice_date" Type="DateTime" Precision="0" />
+    <Property Name="sub_total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="sub_total_less_discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="tax_rate" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="total__tax" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="total" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="child_module" Type="Int64" />
+    <Property Name="child_data" Type="Int64" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+    <Property Name="date_created" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="created_by" Type="Int64" />
+    <Property Name="date_updated" Type="DateTime" Precision="3" />
+    <Property Name="updated_by" Type="Int64" />
+  </EntityType>
+</Schema>

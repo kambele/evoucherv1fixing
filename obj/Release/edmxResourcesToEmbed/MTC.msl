@@ -1,0 +1,317 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="eVoucherModelStoreContainer" CdmEntityContainer="eVoucherEntities">
+    <EntitySetMapping Name="addresses">
+      <EntityTypeMapping TypeName="eVoucherModel.address">
+        <MappingFragment StoreEntitySet="addresses">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="address1" ColumnName="address" />
+          <ScalarProperty Name="city" ColumnName="city" />
+          <ScalarProperty Name="state" ColumnName="state" />
+          <ScalarProperty Name="country" ColumnName="country" />
+          <ScalarProperty Name="postal_code" ColumnName="postal_code" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="is_default" ColumnName="is_default" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="customer_status">
+      <EntityTypeMapping TypeName="eVoucherModel.customer_status">
+        <MappingFragment StoreEntitySet="customer_status">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="customer_status1" ColumnName="customer_status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="customer_users">
+      <EntityTypeMapping TypeName="eVoucherModel.customer_users">
+        <MappingFragment StoreEntitySet="customer_users">
+          <ScalarProperty Name="customer_user_id" ColumnName="customer_user_id" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="is_active" ColumnName="is_active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="customers">
+      <EntityTypeMapping TypeName="eVoucherModel.customer">
+        <MappingFragment StoreEntitySet="customers">
+          <ScalarProperty Name="commission_rate" ColumnName="commission_rate" />
+          <ScalarProperty Name="first_deposit" ColumnName="first_deposit" />
+          <ScalarProperty Name="first_sale" ColumnName="first_sale" />
+          <ScalarProperty Name="number_of_sales" ColumnName="number_of_sales" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="language" ColumnName="language" />
+          <ScalarProperty Name="force_password_change" ColumnName="force_password_change" />
+          <ScalarProperty Name="last_login" ColumnName="last_login" />
+          <ScalarProperty Name="login_attempts" ColumnName="login_attempts" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="id_number" ColumnName="id_number" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="commission" ColumnName="commission" />
+          <ScalarProperty Name="balance" ColumnName="balance" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="notes" ColumnName="notes" />
+          <ScalarProperty Name="photo" ColumnName="photo" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="customer_status_id" ColumnName="customer_status_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="menus">
+      <EntityTypeMapping TypeName="eVoucherModel.menu">
+        <MappingFragment StoreEntitySet="menus">
+          <ScalarProperty Name="display_condition" ColumnName="display_condition" />
+          <ScalarProperty Name="home_menu_id" ColumnName="home_menu_id" />
+          <ScalarProperty Name="exit_menu_id" ColumnName="exit_menu_id" />
+          <ScalarProperty Name="input_name" ColumnName="input_name" />
+          <ScalarProperty Name="request_definition" ColumnName="request_definition" />
+          <ScalarProperty Name="ussd_type" ColumnName="ussd_type" />
+          <ScalarProperty Name="menu_id" ColumnName="menu_id" />
+          <ScalarProperty Name="parent_menu_id" ColumnName="parent_menu_id" />
+          <ScalarProperty Name="registered" ColumnName="registered" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="request_code" ColumnName="request_code" />
+          <ScalarProperty Name="request_cost" ColumnName="request_cost" />
+          <ScalarProperty Name="condition" ColumnName="condition" />
+          <ScalarProperty Name="display_success" ColumnName="display_success" />
+          <ScalarProperty Name="display_failure" ColumnName="display_failure" />
+          <ScalarProperty Name="data_query" ColumnName="data_query" />
+          <ScalarProperty Name="update_query" ColumnName="update_query" />
+          <ScalarProperty Name="api_get" ColumnName="api_get" />
+          <ScalarProperty Name="api_post" ColumnName="api_post" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="payment_channels">
+      <EntityTypeMapping TypeName="eVoucherModel.payment_channels">
+        <MappingFragment StoreEntitySet="payment_channels">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="payment_channel" ColumnName="payment_channel" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="payment_status">
+      <EntityTypeMapping TypeName="eVoucherModel.payment_status">
+        <MappingFragment StoreEntitySet="payment_status">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="payment_status1" ColumnName="payment_status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="payment_types">
+      <EntityTypeMapping TypeName="eVoucherModel.payment_types">
+        <MappingFragment StoreEntitySet="payment_types">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="payment_type" ColumnName="payment_type" />
+          <ScalarProperty Name="debit_credit" ColumnName="debit_credit" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="payments">
+      <EntityTypeMapping TypeName="eVoucherModel.payment">
+        <MappingFragment StoreEntitySet="payments">
+          <ScalarProperty Name="is_gl_posted" ColumnName="is_gl_posted" />
+          <ScalarProperty Name="branch" ColumnName="branch" />
+          <ScalarProperty Name="commission_amount" ColumnName="commission_amount" />
+          <ScalarProperty Name="recent_sales" ColumnName="recent_sales" />
+          <ScalarProperty Name="commission_rate" ColumnName="commission_rate" />
+          <ScalarProperty Name="voucher_status" ColumnName="voucher_status" />
+          <ScalarProperty Name="voucher_pin" ColumnName="voucher_pin" />
+          <ScalarProperty Name="serial_pin" ColumnName="serial_pin" />
+          <ScalarProperty Name="top_up_option" ColumnName="top_up_option" />
+          <ScalarProperty Name="originTransactionID" ColumnName="originTransactionID" />
+          <ScalarProperty Name="payment_id" ColumnName="payment_id" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="payment_type_id" ColumnName="payment_type_id" />
+          <ScalarProperty Name="transaction_date" ColumnName="transaction_date" />
+          <ScalarProperty Name="transaction_amount" ColumnName="transaction_amount" />
+          <ScalarProperty Name="reference" ColumnName="reference" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="payment_channel_id" ColumnName="payment_channel_id" />
+          <ScalarProperty Name="trace_identifier" ColumnName="trace_identifier" />
+          <ScalarProperty Name="recharge_option_id" ColumnName="recharge_option_id" />
+          <ScalarProperty Name="ticket_number" ColumnName="ticket_number" />
+          <ScalarProperty Name="payment_status_id" ColumnName="payment_status_id" />
+          <ScalarProperty Name="balance" ColumnName="balance" />
+          <ScalarProperty Name="commission" ColumnName="commission" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="recharge_options">
+      <EntityTypeMapping TypeName="eVoucherModel.recharge_options">
+        <MappingFragment StoreEntitySet="recharge_options">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="recharge_option" ColumnName="recharge_option" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="roles">
+      <EntityTypeMapping TypeName="eVoucherModel.role">
+        <MappingFragment StoreEntitySet="roles">
+          <ScalarProperty Name="role_id" ColumnName="role_id" />
+          <ScalarProperty Name="role_name" ColumnName="role_name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sessions">
+      <EntityTypeMapping TypeName="eVoucherModel.session">
+        <MappingFragment StoreEntitySet="sessions">
+          <ScalarProperty Name="session_input" ColumnName="session_input" />
+          <ScalarProperty Name="success" ColumnName="success" />
+          <ScalarProperty Name="session_id" ColumnName="session_id" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="menu_id" ColumnName="menu_id" />
+          <ScalarProperty Name="request_type" ColumnName="request_type" />
+          <ScalarProperty Name="request_msg" ColumnName="request_msg" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="users">
+      <EntityTypeMapping TypeName="eVoucherModel.user">
+        <MappingFragment StoreEntitySet="users">
+          <ScalarProperty Name="profile_access" ColumnName="profile_access" />
+          <ScalarProperty Name="roles" ColumnName="roles" />
+          <ScalarProperty Name="force_password_change" ColumnName="force_password_change" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="email_address" ColumnName="email_address" />
+          <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="role_id" ColumnName="role_id" />
+          <ScalarProperty Name="is_active" ColumnName="is_active" />
+          <ScalarProperty Name="date_activated" ColumnName="date_activated" />
+          <ScalarProperty Name="last_login_date" ColumnName="last_login_date" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="date_created" ColumnName="date_created" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="is_admin" ColumnName="is_admin" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="vouchers">
+      <EntityTypeMapping TypeName="eVoucherModel.voucher">
+        <MappingFragment StoreEntitySet="vouchers">
+          <ScalarProperty Name="voucher_type_id" ColumnName="voucher_type_id" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="delear" ColumnName="delear" />
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="date_updated" ColumnName="date_updated" />
+          <ScalarProperty Name="updated_by" ColumnName="updated_by" />
+          <ScalarProperty Name="created_by" ColumnName="created_by" />
+          <ScalarProperty Name="session_id" ColumnName="session_id" />
+          <ScalarProperty Name="voucher_status" ColumnName="voucher_status" />
+          <ScalarProperty Name="voucher_description" ColumnName="voucher_description" />
+          <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+          <ScalarProperty Name="voucher_expiry" ColumnName="voucher_expiry" />
+          <ScalarProperty Name="denomination_code" ColumnName="denomination_code" />
+          <ScalarProperty Name="denomination" ColumnName="denomination" />
+          <ScalarProperty Name="serial_pin" ColumnName="serial_pin" />
+          <ScalarProperty Name="voucher_pin" ColumnName="voucher_pin" />
+          <ScalarProperty Name="voucher_id" ColumnName="voucher_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="voucher_types">
+      <EntityTypeMapping TypeName="eVoucherModel.voucher_types">
+        <MappingFragment StoreEntitySet="voucher_types">
+          <ScalarProperty Name="commission" ColumnName="commission" />
+          <ScalarProperty Name="denomination_code" ColumnName="denomination_code" />
+          <ScalarProperty Name="sort_order" ColumnName="sort_order" />
+          <ScalarProperty Name="voucher_picture" ColumnName="voucher_picture" />
+          <ScalarProperty Name="voucher_features" ColumnName="voucher_features" />
+          <ScalarProperty Name="voucher_amount" ColumnName="voucher_amount" />
+          <ScalarProperty Name="voucher_name" ColumnName="voucher_name" />
+          <ScalarProperty Name="voucher_type_id" ColumnName="voucher_type_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="settings">
+      <EntityTypeMapping TypeName="eVoucherModel.setting">
+        <MappingFragment StoreEntitySet="settings">
+          <ScalarProperty Name="setting_value" ColumnName="setting_value" />
+          <ScalarProperty Name="setting_name" ColumnName="setting_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="GetStatistics" FunctionName="eVoucherModel.Store.GetStatistics">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="eVoucherModel.GetStatistics_Result">
+          <ScalarProperty Name="Period" ColumnName="Period" />
+          <ScalarProperty Name="Number_of_Transactions" ColumnName="Number of Transactions" />
+          <ScalarProperty Name="payment_type" ColumnName="payment_type" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetStatisticDates" FunctionName="eVoucherModel.Store.GetStatisticDates" />
+    <FunctionImportMapping FunctionImportName="GetStatisticChannel" FunctionName="eVoucherModel.Store.GetStatisticChannel">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="eVoucherModel.GetStatisticChannel_Result">
+          <ScalarProperty Name="Period" ColumnName="Period" />
+          <ScalarProperty Name="Number_of_Transactions" ColumnName="Number of Transactions" />
+          <ScalarProperty Name="payment_channel" ColumnName="payment_channel" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="workflows">
+      <EntityTypeMapping TypeName="eVoucherModel.workflow">
+        <MappingFragment StoreEntitySet="workflows">
+          <ScalarProperty Name="email_to" ColumnName="email_to" />
+          <ScalarProperty Name="sms_to" ColumnName="sms_to" />
+          <ScalarProperty Name="is_active" ColumnName="is_active" />
+          <ScalarProperty Name="sms_content" ColumnName="sms_content" />
+          <ScalarProperty Name="email_content" ColumnName="email_content" />
+          <ScalarProperty Name="email_subject" ColumnName="email_subject" />
+          <ScalarProperty Name="is_sms" ColumnName="is_sms" />
+          <ScalarProperty Name="is_email" ColumnName="is_email" />
+          <ScalarProperty Name="api_get" ColumnName="api_get" />
+          <ScalarProperty Name="api_post" ColumnName="api_post" />
+          <ScalarProperty Name="update_query" ColumnName="update_query" />
+          <ScalarProperty Name="data_query" ColumnName="data_query" />
+          <ScalarProperty Name="condition" ColumnName="condition" />
+          <ScalarProperty Name="end_date" ColumnName="end_date" />
+          <ScalarProperty Name="start_date" ColumnName="start_date" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="workflow_id" ColumnName="workflow_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

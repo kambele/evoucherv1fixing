@@ -1,0 +1,231 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site2.Master.vb" Inherits="evoucherv1.SiteMaster2" %>
+
+<%@ Import Namespace="evoucherv1" %>
+<%@ Import Namespace="Microsoft.AspNet.Identity" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8" />
+    <title><%=Helper.GetApplicationSetting("Site Name") %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <base href="https://172.19.13.194/" />
+        <link rel="stylesheet" href="plugins/jquery-steps/jquery.steps.css">
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="https://www.mtc.com.na/assets/img/favicon.png">
+    <link href="assets/css/app.css" rel="stylesheet" type="text/css" />
+    <!--Form Wizard-->
+
+
+    <!-- App css -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/jquery-ui.min.css" rel="stylesheet">
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+
+    
+
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/custom.css" rel="stylesheet" type="text/css" />
+
+
+</head>
+<body data-layout="horizontal">
+    <script src="<%= ResolveUrl("~/Scripts/page-alert.js") %>"></script>
+    <%--<form runat="server">--%>
+    <%--<div class="preLoader"></div>--%>
+
+
+    <!-- Top Bar Start -->
+    <form runat="server">
+
+        <div class="topbar">
+
+            <div class="topbar-inner" runat="server">
+                <!-- LOGO -->
+                <div class="topbar-left text-center text-lg-left">
+                    <a href="Default.aspx" class="logo">
+                        <span>
+                            <img src="https://www.mtc.com.na/assets/img/mtc_logo.png" alt="logo-small" class="logo-sm">
+                        </span>
+                    </a>
+                </div>
+                <!--end logo-->
+                <!-- Navbar -->
+
+                <nav class="navbar-custom">
+                    <ul class="list-unstyled topbar-nav float-left mb-0">
+                        <li class="input-group nav-link dropdown-toggle waves-effect waves-light">
+                            <span><%=Helper.GetApplicationSetting("Site Name") %></span>
+                        </li>
+                    </ul>
+
+
+
+
+                    <ul class="list-unstyled topbar-nav float-right mb-0">
+
+
+
+                        <%--<li><a class="nav-link" runat="server" href="http://galactictech.online/operation/forms/ticket?styled=1">Support</a></li>--%>
+                        <li><a class="nav-link" target="_blank" href="https://www.mtc.com.na/prepaid/service/e-voucher-prepaid">Support</a></li>
+                        <loggedintemplate>
+                                <li class="dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                        aria-haspopup="false" aria-expanded="false">
+                                        <img src="assets/images/users/user-1.jpg" alt="profile-user" class="rounded-circle" />
+                                        <span class="ml-1 nav-user-name hidden-sm"><%: Context.User.Identity.GetUserName()  %> <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <%--<% If Helper.IsPortalRole("MTC MH User", Session("USER"), Session("dealer"), data) Or Helper.IsPortalRole("MTC Back Office User", Session("USER"), Session("dealer"), data) Or Helper.IsPortalRole("System Administrator", Session("USER"), Session("dealer"), data) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#accountDeposit"><i class="ti-money text-muted mr-2"></i>Account Deposit</a>
+                                        <%
+                                            End If %>
+                                        <% If Helper.IsLinkAccess("wallet",Session("dealer").ToString,data) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="Home.aspx"><i class="ti-money text-muted mr-2"></i>My Wallet</a>
+                                        <%
+                                            End If %>
+
+                                        <% If Helper.IsLinkAccess("point-of-sale",Session("dealer").ToString,data) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="PoS.aspx"><i class="ti-shopping-cart text-muted mr-2"></i>Point of Sale</a>
+                                        <%
+                                            End If %>
+                                        <% If Helper.IsLinkAccess("bulk-purchase",Session("dealer").ToString,data) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="Bulk.aspx"><i class="ti-briefcase text-muted mr-2"></i>Bulk Purchase</a>
+                                        <%
+                                            End If %>
+
+                                        <% If Helper.IsLinkAccess("subscription",Session("dealer").ToString,data) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="Subscriptions.aspx"><i class="ti-calendar text-muted mr-2"></i>My Subscription</a>
+                                        <%
+                                            End If %>--%>
+
+
+                                         
+
+                                        <!--end modal-body-->
+                                        <div class="dropdown-divider mb-0"></div>
+                                        
+                                        <div class="dropdown-divider mb-0"></div>
+                                        <a class="dropdown-item" href="Account/Logout"><i class="ti-arrow-left text-muted mr-2"></i>Logout</a>
+
+                                    </div>
+
+                                </li>
+
+                            </loggedintemplate>
+
+                        <li>
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-animation="fade" data-bs-target=".modal-rightbar">
+                                <i data-feather="align-right" class="align-self-center"></i>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <!-- Mobile menu toggle-->
+                            <a class="navbar-toggle nav-link" id="mobileToggle">
+                                <div class="lines">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </a>
+                            <!-- End mobile menu toggle-->
+                        </li>
+                        <!--end menu item-->
+                    </ul>
+                    <!--end topbar-nav-->
+
+
+                </nav>
+                <!-- end navbar-->
+            </div>
+            <!--topbar-inner-->
+        </div>
+    </form>
+
+    <div class="page-wrapper">
+        <!-- Page Content-->
+        <div class="page-content">
+
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <footer class="footer text-center text-sm-left">
+                <div class="boxed-footer">
+                    &copy; <%=Date.Now.Year %> <%=Helper.GetApplicationSetting("Site Name") %> <span class="text-muted d-none d-sm-inline-block float-right"><%=Helper.GetApplicationSetting("Site Designer") %></span>
+                </div>
+            </footer>
+            <!--end footer-->
+        </div>
+        <!-- end page content -->
+
+    </div>
+    <%--</form>--%>
+
+    <!-- end page-wrapper -->
+
+    <!-- jQuery  -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="plugins/jquery-steps/jquery.steps.min.js"></script>
+
+    <script>
+        $(function () {
+            $("#form-horizontal").steps({
+                headerTag: "h3",
+                bodyTag: "fieldset",
+                transitionEffect: "slide"
+            });
+        });
+
+        function PostForm(form) {
+            $("#" + form).submit();
+        }
+
+        function postFormAjax(form) {
+            
+            var formdata = new FormData(form);
+            $("#" + form.id + "-button-icon").removeClass('icon-paperplane ml-2')
+            $("#" + form.id + "-button-icon").addClass('icon-spinner4 spinner mr-2')
+            $.ajax(form.action, {
+                type: form.method,  // http method
+                data: formdata,  // data to submit
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: 'multipart/form-data',
+
+                success: function (data, status, xhr) {
+
+                    showPageAlert('Data has been saved.');
+
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    $("#" + form.id + "-body").append('Error' + errorMessage);
+                    $("#" + form.id + "-button-icon").removeClass('icon-spinner4 spinner mr-2')
+                    $("#" + form.id + "-button-icon").addClass('icon-blocked mr-2')
+                }
+            });
+
+        }
+
+    </script>
+
+</body>
+
+
+</html>
+

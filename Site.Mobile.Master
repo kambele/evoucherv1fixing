@@ -1,0 +1,764 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.Mobile.master.vb" Inherits="evoucherv1.SiteMaster" %>
+
+
+<%@ Import Namespace="evoucherv1" %>
+<%@ Import Namespace="Microsoft.AspNet.Identity" %>
+<%
+'Session.RemoveAll()
+%>
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8" />
+    <title><%=Helper.GetApplicationSetting("Site Name") %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+     
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="https://www.mtc.com.na/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://www.mtc.com.na/assets/css/style.css">
+    <link rel="stylesheet" href="fonts/icons.css">
+    <link href="assets/css/app.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <!-- Responsive datatable examples -->
+    <link href="plugins/daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link href="plugins/select2/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/timepicker/bootstrap-material-datetimepicker.css" rel="stylesheet">
+    <link href="plugins/bootstrap-touchspin/css/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+    <link href="plugins/jvectormap/jquery-jvectormap-2.0.2.css" rel="stylesheet">
+
+
+    <link href="plugins/dropify/css/dropify.min.css" rel="stylesheet">
+    <link href="plugins/animate/animate.css" rel="stylesheet" type="text/css">
+
+    <!-- App css -->
+    <%--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">--%>
+
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/jquery-ui.min.css" rel="stylesheet">
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+
+
+
+    <link href="Content/datatable.css" rel="stylesheet" type="text/css" />
+     <link rel="stylesheet" href="assets/css/all.css">
+    <link href="assets/css/custom.css" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="Content/jquery-ui.css">
+                <style>
+                    .ui-autocomplete-loading {
+                        background: white url("https://www.mtc.com.na/assets/img/icons/mtc-website-pre-loader.gif") right center no-repeat;
+                    }
+                </style>
+    <style>
+        .label-point-of-sale {
+            font-size: 18px !important;
+            font-weight: bold !important;
+            font-weight: bold !important;
+        }
+
+        table > tbody > tr > td {
+            padding: 3px;
+        }
+
+        
+
+        .table {
+            width: 100% !important;
+        }
+
+        .select2-search__field{
+            width: 100%;
+        }
+    </style>
+
+    <script>
+
+        function getModal(page, id, container, modalID) {
+
+            $.get("Action?action=getModal&page=" + page + "&data=" + id + "&modalID=" + modalID, function (data, status) {
+                $("#" + container).empty().append(data);
+                $(".select").select2();
+                $(".summernote").summernote();
+                
+                $('.datetime').bootstrapMaterialDatePicker({
+                    format: 'YYYY-MM-DD  HH:mm'
+                });  
+                $('.date').bootstrapMaterialDatePicker({
+                    format: 'YYYY-MM-DD'
+                });  
+
+                var modalTemplate = '<div class="modal-dialog modal-lg" role="document">\n' +
+                    '  <div class="modal-content">\n' +
+                    '    <div class="modal-header align-items-center">\n' +
+                    '      <h6 class="modal-title">{heading} <small><span class="kv-zoom-title"></span></small></h6>\n' +
+                    '      <div class="kv-zoom-actions btn-group">{toggleheader}{fullscreen}{borderless}{close}</div>\n' +
+                    '    </div>\n' +
+                    '    <div class="modal-body">\n' +
+                    '      <div class="floating-buttons btn-group"></div>\n' +
+                    '      <div class="kv-zoom-body file-zoom-content"></div>\n' + '{prev} {next}\n' +
+                    '    </div>\n' +
+                    '  </div>\n' +
+                    '</div>\n';
+
+                var previewZoomButtonClasses = {
+                    toggleheader: 'btn btn-light btn-icon btn-header-toggle btn-sm',
+                    fullscreen: 'btn btn-light btn-icon btn-sm',
+                    borderless: 'btn btn-light btn-icon btn-sm',
+                    close: 'btn btn-light btn-icon btn-sm'
+                };
+
+                var previewZoomButtonIcons = {
+                    prev: '<i class="icon-arrow-left32"></i>',
+                    next: '<i class="icon-arrow-right32"></i>',
+                    toggleheader: '<i class="icon-menu-open"></i>',
+                    fullscreen: '<i class="icon-screen-full"></i>',
+                    borderless: '<i class="icon-alignment-unalign"></i>',
+                    close: '<i class="icon-cross2 font-size-base"></i>'
+                };
+
+                var fileActionSettings = {
+                    zoomClass: '',
+                    zoomIcon: '<i class="icon-zoomin3"></i>',
+                    dragClass: 'p-2',
+                    dragIcon: '<i class="icon-three-bars"></i>',
+                    removeClass: '',
+                    removeErrorClass: 'text-danger',
+                    removeIcon: '<i class="icon-bin"></i>',
+                    indicatorNew: '<i class="icon-file-plus text-success"></i>',
+                    indicatorSuccess: '<i class="icon-checkmark3 file-icon-large text-success"></i>',
+                    indicatorError: '<i class="icon-cross2 text-danger"></i>',
+                    indicatorLoading: '<i class="icon-spinner2 spinner text-muted"></i>'
+                };
+
+                $('.file-input').fileinput({
+                    browseLabel: 'Browse',
+                    browseIcon: '<i class="icon-file-plus mr-2"></i>',
+                    uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+                    removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',
+                    layoutTemplates: {
+                        icon: '<i class="icon-file-check"></i>',
+                        modal: modalTemplate
+                    },
+                    initialCaption: "No file selected",
+                    previewZoomButtonClasses: previewZoomButtonClasses,
+                    previewZoomButtonIcons: previewZoomButtonIcons,
+                    fileActionSettings: fileActionSettings
+                });
+            });
+        }
+    </script>
+</head>
+<body data-layout="horizontal">
+    <script src="<%= ResolveUrl("~/Scripts/page-alert.js") %>"></script>
+    <%--<form runat="server">--%>
+    <%--<div class="preLoader"></div>--%>
+
+
+    <!-- Top Bar Start -->
+    <form runat="server">
+
+        <div class="topbar">
+
+            <div class="topbar-inner" runat="server">
+                <!-- LOGO -->
+                <div class="topbar-left text-center text-lg-left">
+                    <a href="Default.aspx" class="logo">
+                        <span>
+                            <img src="https://www.mtc.com.na/assets/img/mtc_logo.png" alt="logo-small" class="logo-sm">
+                        </span>
+                    </a>
+                </div>
+                <!--end logo-->
+                <!-- Navbar -->
+
+                <nav class="navbar-custom">
+                    <ul class="list-unstyled topbar-nav float-left mb-0">
+                        <li class="input-group nav-link dropdown-toggle waves-effect waves-light">
+                            <span><%=Helper.GetApplicationSetting("Site Name") %></span>
+                        </li>
+                    </ul>
+
+
+                    <ul class="list-unstyled topbar-nav float-left mb-0">
+
+                        <asp:LoginView runat="server" ViewStateMode="Disabled">
+                            <LoggedInTemplate>
+
+                                <% If eDealers.Count > 0 Then
+                                        %>
+                                <li class="nav-link">
+                                    <%--<asp:DropDownList ID="ChangeProfile" runat="server"></asp:DropDownList>--%>
+
+                                    <select id="ProfileChange" onchange="ChangeProfile();">
+
+
+                                        <%
+                                               For Each d In eDealers
+                                        %>
+                                        <option <% If Session("dealer").id.ToString = d.id.ToString Then %>selected="selected" <% End if %> value="<%=d.id.ToString %>"><%=d.delear_name %></option>
+                                        <%
+                                            Next
+                                        %>
+                                    </select>
+
+                                </li>
+                                <%
+                                    End If %>
+                                
+
+
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+
+                    </ul>
+                    <script>
+                        function ChangeProfile() {
+                            window.location.href = "ProfileSelect.aspx?dealer=" + document.getElementById("ProfileChange").value+"&return_url=<%=HttpContext.Current.Request.Url.AbsoluteUri%>";
+                        }
+                    </script>
+
+                    <ul class="list-unstyled topbar-nav float-right mb-0">
+
+                      
+                       
+                        <asp:LoginView runat="server" ViewStateMode="Disabled">
+                            <AnonymousTemplate>
+                                <li><a class="nav-link" runat="server" href="~/Account/Register">Register</a></li>
+                                <li><a class="nav-link" runat="server" href="~/Account/Login">Log in</a></li>
+                            </AnonymousTemplate>
+                            <LoggedInTemplate>
+                                 <li class="dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                        aria-haspopup="false" aria-expanded="false">
+                                        <span class="ml-1 nav-user-name hidden-sm">Navigate <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+
+                                        <%
+                                            For Each r In bsabDB.modules.Where(Function(f) (f.module_type_id = 2 Or f.module_type_id = 5) And f.is_deleted = False And f.is_active = True).OrderBy(Function(f) f.name)
+                                                If BSAB.Helper.IsInRole(r) Then
+                                                    If r.module_type_id = 5 And Not r.url Is Nothing And r.url <> "" Then
+                                                        %>
+
+                                        <a class="dropdown-item" href="<%=r.url %>"><i class="<%=r.icon %> text-muted mr-2"></i> <%=r.name %></a>
+                                        <%
+                    Else
+                                                        %>
+
+                                        <a class="dropdown-item" href="Viewer?module=<%=BSAB.Helper.Getbase64(r.id) %>"><i class="<%=r.icon %> text-muted mr-2"></i> <%=r.name %></a>
+                                        <%
+                            End If
+
+                        End If
+                    Next
+
+                                        %>
+                                    </div>
+
+                                </li>
+                                <% If IsAdmin() Then
+                                        %>
+                                        <li class="dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                        aria-haspopup="false" aria-expanded="false">
+                                        <span class="ml-1 nav-user-name hidden-sm">System Setup <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+
+                                        <a class="dropdown-item" href="ModuleBuilder"><i class="icon-equalizer3  text-muted mr-2"></i> Module Builder</a>
+                                        <a class="dropdown-item" href="ModulePermissions"><i class="icon-lock  text-muted mr-2"></i> Module Permissions</a>
+                                        <%
+                                            For Each r In bsabDB.modules.Where(Function(f) f.module_type_id = 3 And f.is_deleted = False And f.is_active = True)
+                                                If BSAB.Helper.IsInRole(r.permissions) Then
+                                                    If r.module_type_id = 5 And Not r.url Is Nothing And r.url <> "" Then
+                                                        %>
+
+                                        <a class="dropdown-item" href="<%=r.url %>"><i class="<%=r.icon %> text-muted mr-2"></i> <%=r.name %></a>
+                                        <%
+                            Else
+                                                        %>
+
+                                        <a class="dropdown-item" href="Viewer?module=<%=r.id %>"><i class="<%=r.icon %> text-muted mr-2"></i> <%=r.name %></a>
+                                        <%
+                                                    End If
+
+                                                End If
+                                            Next
+
+                                        %>
+                                    </div>
+
+                                </li>
+                                        <%
+                End If
+
+
+                                        %>
+                                
+
+                                <li class="dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                        aria-haspopup="false" aria-expanded="false">
+                                        <span class="ml-1 nav-user-name hidden-sm">Reports <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+
+                                        <%
+                                            For Each r In Data.system_reports.Where(Function(f) f.status = "Active" And f.is_deleted = False)
+                                                If BSAB.Helper.IsInRole(r.roles) Then
+                                        %>
+
+                                        <a class="dropdown-item" href="ReportViewer?id=<%=BSAB.Helper.Getbase64(r.id) %>"><i class="<%=r.icon %> text-muted mr-2"></i> <%=r.report_name %></a>
+                                        <%
+                        End If
+                    Next
+
+                                        %>
+                                    </div>
+
+                                </li>
+                                <li class="dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-light nav-user" data-bs-toggle="dropdown" href="#" role="button"
+                                        aria-haspopup="false" aria-expanded="false">
+                                        <img src="assets/images/users/user-1.jpg" alt="profile-user" class="rounded-circle" />
+                                        <span class="ml-1 nav-user-name hidden-sm"><%: Context.User.Identity.GetUserName()  %> <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+
+                                        
+
+
+
+
+                                        <a class="dropdown-item" href="Viewer.aspx?id=<%=BSAB.Helper.Getbase64Url(user_module, Session("CURRENT_USER_ID")) %>"><i class="ti-user text-muted mr-2"></i>My User Account</a>
+                                        
+                                        <% If not Session("dealer") Is Nothing Then
+                                                %>
+
+                                        <a class="dropdown-item" href="Viewer.aspx?id=<%=BSAB.Helper.Getbase64Url(dealer_module, Session("dealer").id.ToString) %>"><i class="ti-user text-muted mr-2"></i>My Dealer Profile</a>
+                                        
+                                        <%
+                                            End If %>
+                                        
+                                        
+
+                                        <!--end modal-body-->
+                                        <div class="dropdown-divider mb-0"></div>
+                                        <a class="dropdown-item" href="Account/ManagePassword.aspx"><i class="ti-lock text-muted mr-2"></i>Change Password</a>
+
+                                        <div class="dropdown-divider mb-0"></div>
+                                        <a class="dropdown-item" href="Account/Logout"><i class="ti-arrow-left text-muted mr-2"></i>Logout</a>
+
+                                    </div>
+
+                                </li>
+
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+
+                         <li><a class="nav-link" target="_blank" href="https://www.mtc.com.na/prepaid/service/e-voucher-prepaid">Support</a></li>
+                        <li>
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-animation="fade" data-bs-target=".modal-rightbar">
+                                <i data-feather="align-right" class="align-self-center"></i>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <!-- Mobile menu toggle-->
+                            <a class="navbar-toggle nav-link" id="mobileToggle">
+                                <div class="lines">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </a>
+                            <!-- End mobile menu toggle-->
+                        </li>
+                        <!--end menu item-->
+                    </ul>
+                    <!--end topbar-nav-->
+
+
+                </nav>
+                <!-- end navbar-->
+            </div>
+            <!--topbar-inner-->
+        </div>
+    </form>
+
+    <div class="page-wrapper">
+        <!-- Page Content-->
+        <div class="page-content">
+            <% If Not Session("PageTitle") Is Nothing Then
+            %>
+            <h1><%=Session("PageTitle") %></h1>
+            <%
+                End If %>
+            <p style="margin-top: 80px;">
+                <%--<button type="button" class="btn btn-light daterange-workboard">
+                    <i class="icon-calendar22 mr-2"></i>
+                    <span></span>
+                </button>--%>
+            </p>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <footer class="footer text-center text-sm-left">
+                <div class="boxed-footer">
+                    &copy; <%=Date.Now.Year %> <%=Helper.GetApplicationSetting("Site Name") %> <span class="text-muted d-none d-sm-inline-block float-right"><%=Helper.GetApplicationSetting("Site Designer") %></span>
+                </div>
+            </footer>
+            <!--end footer-->
+        </div>
+
+    </div>
+    <%--</form>--%>
+
+    <!-- end page-wrapper -->
+
+
+
+
+    <!-- jQuery  -->
+      <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="assets/js/metismenu.min.js"></script>
+    <script src="assets/js/waves.js"></script>
+    <script src="assets/js/feather.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.min.js"></script>
+    <script src="plugins/apexcharts/apexcharts.min.js"></script>
+    <script src="plugins/jvectormap/jquery-jvectormap-2.0.2.min.js"></script>
+    <script src="plugins/jvectormap/jquery-jvectormap-us-aea-en.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/xcash/bootstrap-autocomplete@v2.3.7/dist/latest/bootstrap-autocomplete.min.js"></script>
+
+    <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="plugins/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="plugins/datatables/dataTables.buttons.min.js"></script>
+    <script src="plugins/datatables/buttons.bootstrap4.min.js"></script>
+    <script src="plugins/datatables/jszip.min.js"></script>
+    <script src="plugins/datatables/pdfmake.min.js"></script>
+    <script src="plugins/datatables/vfs_fonts.js"></script>
+    <script src="plugins/datatables/buttons.html5.min.js"></script>
+    <script src="plugins/datatables/buttons.print.min.js"></script>
+    <script src="plugins/datatables/buttons.colVis.min.js"></script>
+    <script src="plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="plugins/datatables/responsive.bootstrap4.min.js"></script>
+
+    <script src="plugins/dropify/js/dropify.min.js"></script>
+    <script src="plugins/moment/moment.js"></script>
+    <script>$(".dropify").dropify();</script>
+    <script src="plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="plugins/select2/select2.min.js"></script>
+    <script src="plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>
+    <script src="plugins/timepicker/bootstrap-material-datetimepicker.js"></script>
+    <script src="plugins/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+    <script src="plugins/bootstrap-touchspin/js/jquery.bootstrap-touchspin.min.js"></script>
+
+    <script src="Content/Template/global_assets/js/plugins/uploaders/fileinput/plugins/purify.min.js"></script>
+    <script src="Content/Template/global_assets/js/plugins/uploaders/fileinput/plugins/sortable.min.js"></script>
+    <script src="Content/Template/global_assets/js/plugins/uploaders/fileinput/fileinput.min.js"></script>
+    <script src="Content/Template/global_assets/js/plugins/editors/summernote/summernote.min.js"></script>
+    <script src="plugins/bootstrap-session-timeout/bootstrap-session-timeout.min.js"></script>
+    <script src="assets/pages/jquery.forms-advanced.js"></script>
+
+    <script src="assets/js/app.js"></script>
+      <script>
+          $(document).ready(function () {
+
+              $(".select").select2();
+              $('.datetime').bootstrapMaterialDatePicker({
+                  format: 'HH:mm', time: true, date: false
+              });
+              
+              var modalTemplate = '<div class="modal-dialog modal-lg" role="document">\n' +
+                  '  <div class="modal-content">\n' +
+                  '    <div class="modal-header align-items-center">\n' +
+                  '      <h6 class="modal-title">{heading} <small><span class="kv-zoom-title"></span></small></h6>\n' +
+                  '      <div class="kv-zoom-actions btn-group">{toggleheader}{fullscreen}{borderless}{close}</div>\n' +
+                  '    </div>\n' +
+                  '    <div class="modal-body">\n' +
+                  '      <div class="floating-buttons btn-group"></div>\n' +
+                  '      <div class="kv-zoom-body file-zoom-content"></div>\n' + '{prev} {next}\n' +
+                  '    </div>\n' +
+                  '  </div>\n' +
+                  '</div>\n';
+
+              var previewZoomButtonClasses = {
+                  toggleheader: 'btn btn-light btn-icon btn-header-toggle btn-sm',
+                  fullscreen: 'btn btn-light btn-icon btn-sm',
+                  borderless: 'btn btn-light btn-icon btn-sm',
+                  close: 'btn btn-light btn-icon btn-sm'
+              };
+
+              var previewZoomButtonIcons = {
+                  prev: '<i class="icon-arrow-left32"></i>',
+                  next: '<i class="icon-arrow-right32"></i>',
+                  toggleheader: '<i class="icon-menu-open"></i>',
+                  fullscreen: '<i class="icon-screen-full"></i>',
+                  borderless: '<i class="icon-alignment-unalign"></i>',
+                  close: '<i class="icon-cross2 font-size-base"></i>'
+              };
+
+              var fileActionSettings = {
+                  zoomClass: '',
+                  zoomIcon: '<i class="icon-zoomin3"></i>',
+                  dragClass: 'p-2',
+                  dragIcon: '<i class="icon-three-bars"></i>',
+                  removeClass: '',
+                  removeErrorClass: 'text-danger',
+                  removeIcon: '<i class="icon-bin"></i>',
+                  indicatorNew: '<i class="icon-file-plus text-success"></i>',
+                  indicatorSuccess: '<i class="icon-checkmark3 file-icon-large text-success"></i>',
+                  indicatorError: '<i class="icon-cross2 text-danger"></i>',
+                  indicatorLoading: '<i class="icon-spinner2 spinner text-muted"></i>'
+              };
+
+              $('.file-input').fileinput({
+                  browseLabel: 'Browse',
+                  browseIcon: '<i class="icon-file-plus mr-2"></i>',
+                  uploadIcon: '<i class="icon-file-upload2 mr-2"></i>',
+                  removeIcon: '<i class="icon-cross2 font-size-base mr-2"></i>',
+                  layoutTemplates: {
+                      icon: '<i class="icon-file-check"></i>',
+                      modal: modalTemplate
+                  },
+                  initialCaption: "No file selected",
+                  previewZoomButtonClasses: previewZoomButtonClasses,
+                  previewZoomButtonIcons: previewZoomButtonIcons,
+                  fileActionSettings: fileActionSettings
+              });
+          });
+
+      </script>
+    <script>
+
+        function postFormAjax2(form) {
+
+            var formdata = new FormData(form);
+
+            $.ajax(form.action, {
+                type: form.method,  // http method
+                data: formdata,  // data to submit
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: 'multipart/form-data',
+
+                success: function (data, status, xhr) {
+                    window.location.href = data;
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+
+                }
+            });
+
+        }
+
+            function loadView(view, slug) {
+
+                $.get(view + "?slug=" + slug + "&view=" + view, function (data, status) {
+                            $("#" + slug + "-container").empty().append(data);
+                        });
+
+                                        }
+
+        function postFormAjaxMsg(form, title, subtitle, action) {
+            showPageConfirm(title + '\n\n' + subtitle, function () {
+                        var formdata = new FormData(form);
+                        $.ajax(form.action, {
+                                    type: form.method,  // http method
+                                    data: formdata,  // data to submit
+                                    cache: false,
+                                    contentType: false,
+                                    processData: false,
+                                    enctype: 'multipart/form-data',
+
+                                    success: function (data, status, xhr) {
+
+                                        showPageAlert('Operation Successful' + '\n\n' + "Data has been saved", function () {
+                                            window.location.href = data;
+                                        });
+
+                                    },
+                                    error: function (jqXhr, textStatus, errorMessage) {
+                                        $("#" + form.id + "-body").append('Error' + errorMessage);
+                                        $("#" + form.id + "-button-icon").removeClass('icon-spinner4 spinner mr-2')
+                                        $("#" + form.id + "-button-icon").addClass('icon-blocked mr-2')
+                                    }
+                                });
+
+                    }, function () {
+                    showPageAlert('Cancelled' + '\n' + 'The operation has been cancelled');
+                });
+
+        }
+
+        function postFormAjax3(form, title, subtitle, action) {
+            showPageConfirm(title + '\n\n' + subtitle, function () {
+                        var formdata = new FormData(form);
+                        $.ajax(form.action, {
+                                    type: form.method,  // http method
+                                    data: formdata,  // data to submit
+                                    cache: false,
+                                    contentType: false,
+                                    processData: false,
+                                    enctype: 'multipart/form-data',
+
+                                    success: function (data, status, xhr) {
+                                        window.location.href = data;
+                                    },
+                                    error: function (jqXhr, textStatus, errorMessage) {
+                                        showPageAlert(errorMessage);
+                                    }
+                                });
+
+                    }, function () {
+                    showPageAlert('Cancelled' + '\n' + 'The operation has been cancelled');
+                });
+
+        }
+
+    </script>
+
+    <script>
+        /**
+ * Theme: Metrica - Responsive Bootstrap 4 Admin Dashboard
+ * Author: Mannatthemes
+ * Sweet Alert Js
+ */
+
+    </script>
+    <script>
+        function getDialPad(id, c, button) {
+            $.get("Ajax?action=dial-pad&id=" + id + "&button=" + button, function (data, status) {
+                $("#" + c).empty().append(data);
+                document.getElementById(button).disabled = true;
+            });
+        }
+    </script>
+
+    <script>
+        $.sessionTimeout({
+            message: 'Your session will be locked in 30 seconds.',
+            keepAliveUrl: '<%=HttpContext.Current.Request.Url.AbsoluteUri %>',
+            logoutButton: 'Logout',
+            logoutUrl: "Account/Logout?timeout",
+            redirUrl: 'Account/Login',
+            warnAfter: (60000 * <%=Helper.GetApplicationSetting("Idle Timeout in Minutes") %>),
+            redirAfter: 30000,
+            countdownBar: true
+        });
+    </script>
+
+    <script type="text/javascript">
+
+
+
+        function postFormAjax(form) {
+
+            var formdata = new FormData(form);
+            $("#" + form.id + "-button-icon").removeClass('icon-paperplane ml-2')
+            $("#" + form.id + "-button-icon").addClass('icon-spinner4 spinner mr-2')
+
+            $.ajax(form.action, {
+                type: form.method,  // http method
+                data: formdata,  // data to submit
+                cache: false,
+                contentType: false,
+                processData: false,
+                enctype: 'multipart/form-data',
+
+                success: function (data, status, xhr) {
+
+                    showPageAlert('Operation Successful' + '\n\n' + "Data has been saved", function () {
+                        window.location.href = data;
+                    });
+
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    $("#" + form.id + "-body").append('Error' + errorMessage);
+                    $("#" + form.id + "-button-icon").removeClass('icon-spinner4 spinner mr-2')
+                    $("#" + form.id + "-button-icon").addClass('icon-blocked mr-2')
+                }
+            });
+
+        }
+
+        function deleteAjax(module_id, data_id, return_url) {
+
+            showPageConfirm('Deletion Confirmation' + '\n\n' + "You are about to delete this record. Are you sure? ", function () {
+            $.ajax("Action.aspx/?action=delete&module=" + module_id + "&data=" + data_id, {
+                        type: "GET",  // http method
+                        dataType: 'text',
+                        contentType: 'application/x-www-form-urlencoded',
+                        success: function (data, status, xhr) {
+                            showPageAlert('Deletion Successful' + '\n\n' + "Data has been deleted", function () {
+                                window.location.href = return_url;
+                            });
+
+                        },
+                        error: function (jqXhr, textStatus, errorMessage) {
+
+                        }
+                    });
+            });
+
+        }
+
+        function deleteAction(url, return_url) {
+
+            showPageConfirm('Deletion Confirmation' + '\n\n' + "You are about to delete this record. Are you sure? ", function () {
+            $.ajax(url, {
+                        type: "GET",  // http method
+                        dataType: 'text',
+                        contentType: 'application/x-www-form-urlencoded',
+                        success: function (data, status, xhr) {
+                            showPageAlert('Deletion Successful' + '\n\n' + "Data has been deleted", function () {
+                                window.location.reload();
+                            });
+
+                        },
+                        error: function (jqXhr, textStatus, errorMessage) {
+
+                        }
+                    });
+            });
+
+        }
+
+        function PostForm(form) {
+            $("#" + form).submit();
+        }
+        
+
+    </script>
+
+    <%If not Session("SweetStatus") Is Nothing Then
+    %>
+    <script>
+        $(document).ready(function () {
+            showPageAlert(<%= System.Web.HttpUtility.JavaScriptStringEncode(Convert.ToString(Session("SweetMessage")), True) %>);
+        });
+
+    </script>
+    <%
+            Session.Remove("SweetStatus")
+            Session.Remove("SweetMessage")
+        End If %>
+
+
+    <asp:ContentPlaceHolder ID="ContentPlaceHolderSCript" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+
+
+</html>
+
+
+

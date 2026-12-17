@@ -1,0 +1,140 @@
+<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Print.Master.vb" Inherits="evoucherv1.PrintMaster" %>
+
+<%@ Import Namespace="evoucherv1" %>
+<%@ Import Namespace="Microsoft.AspNet.Identity" %>
+
+<html lang="en">
+
+    <head runat="server">
+        <meta charset="utf-8" />
+        <title>MTC - e Vouchers</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+        <meta content="" name="author" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+        <!-- App favicon -->
+        <link rel="shortcut icon" href="assets/images/favicon.ico">
+        <link href="plugins/animate/animate.css" rel="stylesheet" type="text/css">
+        <!-- App css -->
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/jquery-ui.min.css" rel="stylesheet">
+        <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/metisMenu.min.css" rel="stylesheet" type="text/css" />
+        <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+        <link href="plugins/timepicker/bootstrap-material-datetimepicker.css" rel="stylesheet">
+        <!-- DataTables -->
+        <link href="plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <link href="plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+        <!-- Responsive datatable examples -->
+        <link href="plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" /> 
+    </head>
+
+    <body class="">
+    <script src="<%= ResolveUrl("~/Scripts/page-alert.js") %>"></script>
+        
+        <!-- Log In page -->
+        <div class="container">
+            <div class="row vh-100 ">
+                <div class="col-12 align-self-center">
+
+                   <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+                </div><!--end col-->           
+            </div><!--end row-->
+        </div><!--end container-->
+        <!-- End Log In page -->
+
+ 
+
+
+        <!-- jQuery  -->
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/metismenu.min.js"></script>
+        <script src="assets/js/waves.js"></script>
+        <script src="assets/js/feather.min.js"></script>
+        <script src="assets/js/jquery.slimscroll.min.js"></script>        
+         <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+         <script src="plugins/datatables/dataTables.bootstrap4.min.js"></script>
+
+        <script src="plugins/moment/moment.js"></script>
+        <script src="plugins/timepicker/bootstrap-material-datetimepicker.js"></script>
+        <script src="assets/js/app.js"></script>
+            <script>
+
+                $(document).ready(function () {
+                    $('.table').DataTable({
+                        'ordering':false,
+                    });
+                    $('.datetime').bootstrapMaterialDatePicker({ format: "YYYY-MM-DD HH:mm" });
+                });
+
+                function postFormAjaxOther(form, url) {
+
+                    var formdata = $(form).serialize();
+                    $.post(url, formdata)
+                        .done(function (data) {
+
+                            const obj = JSON.parse(JSON.stringify(data));
+                            
+                            if (obj.status == "SUCCESS") {
+
+                                showPageAlert('Operation Successfully!!', function () {
+                                    location.reload();
+                                });
+                            } else if (obj.status == "FAILED") {
+
+                                showPageAlert(obj.data, function () {
+                                    location.reload();
+                                });
+                            }
+
+                        })
+                        .fail(function () {
+
+                            showPageAlert('Operation Failed!!', function () {
+                                location.reload();
+                            });
+                        })
+
+                        ;
+
+                }
+
+        function postFormAjax(form) {
+
+            var formdata = $(form).serialize();
+            $.get("Api", formdata)
+                .done(function (data) {
+
+                    const obj = JSON.parse(JSON.stringify(data));
+                    
+                    if (obj.status == "SUCCESS") {
+
+                        showPageAlert('Operation Successfully!!', function () {
+                            location.reload();
+                        });
+                    } else if (obj.status == "FAILED") {
+
+                        showPageAlert(obj.data, function () {
+                            location.reload();
+                        });
+                    }
+
+                })
+                .fail(function () {
+
+                    showPageAlert('Operation Failed!!', function () {
+                        location.reload();
+                    });
+                })
+                
+                ;
+
+        }
+            </script>
+
+    </body>
+
+</html>

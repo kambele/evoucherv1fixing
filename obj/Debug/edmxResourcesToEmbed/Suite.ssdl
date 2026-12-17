@@ -1,0 +1,996 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="v360apiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="api_headers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="api" Type="bigint" />
+    <Property Name="parameter_name" Type="varchar(max)" />
+    <Property Name="parameter_value" Type="varchar(max)" />
+    <Property Name="is_active" Type="bigint" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="api_requests">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="api" Type="bigint" />
+    <Property Name="parameter_name" Type="varchar(max)" />
+    <Property Name="data_type" Type="varchar(max)" />
+    <Property Name="mandatory_optional" Type="bigint" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="api_responses">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="api" Type="bigint" />
+    <Property Name="parameter_name" Type="varchar(max)" />
+    <Property Name="data_type" Type="varchar(max)" />
+    <Property Name="source_parameter_name" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="api_settings">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="value" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="api_transactions">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="channel" Type="bigint" />
+    <Property Name="branch" Type="bigint" />
+    <Property Name="api" Type="bigint" />
+    <Property Name="origin_id" Type="varchar(max)" />
+    <Property Name="transaction_date" Type="smalldatetime" />
+    <Property Name="origin_ip" Type="varchar(max)" />
+    <Property Name="origin_agent" Type="varchar" MaxLength="50" />
+    <Property Name="origin_request" Type="varchar(max)" />
+    <Property Name="destination_url" Type="varchar(max)" />
+    <Property Name="destination_request" Type="varchar(max)" />
+    <Property Name="destination_response" Type="varchar(max)" />
+    <Property Name="destination_content" Type="varchar(max)" />
+    <Property Name="origin_response" Type="varchar(max)" />
+    <Property Name="authtoken" Type="varchar(max)" />
+    <Property Name="request_id" Type="varchar(max)" />
+    <Property Name="status" Type="bigint" />
+    <Property Name="accept" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="apis">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="http_method" Type="varchar" MaxLength="50" />
+    <Property Name="action_name" Type="varchar(max)" />
+    <Property Name="api_type" Type="varchar(max)" />
+    <Property Name="request_url" Type="varchar(max)" />
+    <Property Name="request_host" Type="varchar(max)" />
+    <Property Name="request_user_agent" Type="varchar(max)" />
+    <Property Name="accept" Type="varchar(max)" />
+    <Property Name="authorization" Type="varchar(max)" />
+    <Property Name="status" Type="bigint" />
+    <Property Name="request_body" Type="varchar(max)" />
+    <Property Name="sample_request" Type="varchar(max)" />
+    <Property Name="sample_response" Type="varchar(max)" />
+    <Property Name="accessibility" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="application_setting">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="setting_name" Type="varchar(max)" />
+    <Property Name="setting_value" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="AspNetUsers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="nvarchar" MaxLength="450" Nullable="false" />
+    <Property Name="UserId" Type="bigint" />
+    <Property Name="ProfileId" Type="bigint" />
+    <Property Name="FirstName" Type="nvarchar(max)" />
+    <Property Name="LastName" Type="nvarchar(max)" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="256" />
+    <Property Name="NormalizedUserName" Type="nvarchar" MaxLength="256" />
+    <Property Name="IdenficationNumber" Type="nvarchar(max)" />
+    <Property Name="PassportNumber" Type="nvarchar(max)" />
+    <Property Name="Email" Type="nvarchar" MaxLength="256" />
+    <Property Name="NormalizedEmail" Type="nvarchar" MaxLength="256" />
+    <Property Name="AddressStreet" Type="nvarchar(max)" />
+    <Property Name="AddressCity" Type="nvarchar(max)" />
+    <Property Name="AddressState" Type="nvarchar(max)" />
+    <Property Name="AddressCountry" Type="nvarchar(max)" />
+    <Property Name="AddressZip" Type="nvarchar(max)" />
+    <Property Name="AddressPostalCode" Type="nvarchar(max)" />
+    <Property Name="Photo" Type="tinyint" />
+    <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+    <Property Name="PasswordHash" Type="nvarchar(max)" />
+    <Property Name="PinHash" Type="nvarchar(max)" />
+    <Property Name="SecurityStamp" Type="nvarchar(max)" />
+    <Property Name="ConcurrencyStamp" Type="nvarchar(max)" />
+    <Property Name="PhoneNumber" Type="nvarchar(max)" />
+    <Property Name="PhoneNumberConfirmed" Type="bit" Nullable="false" />
+    <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+    <Property Name="LockoutEnd" Type="datetimeoffset" Precision="7" />
+    <Property Name="LockoutEnabled" Type="bit" Nullable="false" />
+    <Property Name="AccessFailedCount" Type="int" Nullable="false" />
+    <Property Name="DateRegistered" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="LastLoginDate" Type="datetime2" Precision="7" />
+    <Property Name="LastLoginAgent" Type="nvarchar(max)" />
+    <Property Name="LastLoginIp" Type="nvarchar(max)" />
+    <Property Name="LastLoginGPSLatitude" Type="nvarchar(max)" />
+    <Property Name="LastLoginGPSLongitude" Type="nvarchar(max)" />
+    <Property Name="IsAcive" Type="bit" Nullable="false" />
+    <Property Name="LockoutEndDateUtc" Type="datetime" />
+  </EntityType>
+  <EntityType Name="banners">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="active_from" Type="date" />
+    <Property Name="active_to" Type="date" />
+    <Property Name="caption" Type="varchar(max)" />
+    <Property Name="title" Type="varchar(max)" />
+    <Property Name="photo" Type="bigint" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="bulk_line_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="bulk_purcahse" Type="bigint" />
+    <Property Name="product_type" Type="bigint" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="qty" Type="int" />
+    <Property Name="unit_price" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="tax" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="status" Type="bigint" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="bulk_purchase_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="bulk_purchase" Type="bigint" />
+    <Property Name="voucher" Type="bigint" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="serial_pin" Type="varchar(max)" />
+    <Property Name="voucher_pin" Type="varchar(max)" />
+    <Property Name="amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="bulk_purchases">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="document_type" Type="varchar" MaxLength="50" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="purchase_option" Type="varchar" MaxLength="50" />
+    <Property Name="purchase_type" Type="bigint" />
+    <Property Name="purchase_date" Type="smalldatetime" />
+    <Property Name="first_name" Type="varchar(max)" />
+    <Property Name="last_name" Type="varchar(max)" />
+    <Property Name="billing_address" Type="varchar(max)" />
+    <Property Name="company_name" Type="varchar(max)" />
+    <Property Name="purchase_order_number" Type="varchar(max)" />
+    <Property Name="contact_person" Type="varchar(max)" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="contact_number" Type="varchar" MaxLength="50" />
+    <Property Name="invoice_number" Type="varchar" MaxLength="50" />
+    <Property Name="invoice_date" Type="date" />
+    <Property Name="sub_total" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="sub_total_less_discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="tax_rate" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="total__tax" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="total" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="channels">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="contact_person" Type="varchar(max)" />
+    <Property Name="contact_number" Type="varchar" MaxLength="50" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="physical_address" Type="varchar(max)" />
+    <Property Name="api_username" Type="varchar" MaxLength="50" />
+    <Property Name="api_password" Type="varchar" MaxLength="50" />
+    <Property Name="api_auth_token" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="citytowns">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="citytownname" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="commission_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="commission" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="dealer_deposits">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="reference" Type="varchar(max)" />
+    <Property Name="deposit_date" Type="smalldatetime" />
+    <Property Name="deposit_amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="captured_by" Type="bigint" />
+    <Property Name="channel" Type="bigint" />
+    <Property Name="status" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="dealer_profile">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="entity" Type="varchar(max)" />
+    <Property Name="registered_name" Type="varchar(max)" />
+    <Property Name="registration_no" Type="varchar(max)" />
+    <Property Name="representative_name" Type="varchar(max)" />
+    <Property Name="registry_client_type" Type="varchar" MaxLength="50" />
+    <Property Name="type_of_legal_entity" Type="bigint" />
+    <Property Name="country_of_registration_" Type="bigint" />
+    <Property Name="type_of_business" Type="bigint" />
+    <Property Name="registered_address" Type="varchar(max)" />
+    <Property Name="operating_address" Type="varchar(max)" />
+    <Property Name="town" Type="bigint" />
+    <Property Name="number_of_employees" Type="int" />
+    <Property Name="company_registration_documents" Type="bigint" />
+    <Property Name="request_letter_on_company_letterhead" Type="bigint" />
+    <Property Name="directors_id" Type="bigint" />
+    <Property Name="delear_name" Type="varchar(max)" />
+    <Property Name="branches_" Type="varchar(max)" />
+    <Property Name="dealer_code" Type="varchar(max)" />
+    <Property Name="dealer_profile" Type="varchar(max)" />
+    <Property Name="contact_person" Type="varchar(max)" />
+    <Property Name="first_name" Type="varchar(max)" />
+    <Property Name="last_name" Type="varchar(max)" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="contact_number" Type="varchar" MaxLength="50" />
+    <Property Name="logo" Type="int" />
+    <Property Name="physical_address" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="portal_modules" Type="varchar(max)" />
+    <Property Name="commission" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="commission_type" Type="bigint" />
+    <Property Name="application_status" Type="varchar" MaxLength="50" />
+    <Property Name="comment" Type="varchar(max)" />
+    <Property Name="registration_form" Type="bigint" />
+    <Property Name="api_username" Type="varchar(max)" />
+    <Property Name="api_password" Type="varchar(max)" />
+    <Property Name="api_auth_token" Type="varchar(max)" />
+    <Property Name="is_api_active" Type="varchar" MaxLength="50" />
+    <Property Name="api_channel" Type="bigint" />
+    <Property Name="authorized_apis" Type="varchar(max)" />
+    <Property Name="user_access_to_profile" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="gl_setups">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="gl_code" Type="varchar" MaxLength="50" />
+    <Property Name="credit_debit" Type="varchar" MaxLength="50" />
+    <Property Name="amount_query" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="legal_entity_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="my_vouchers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="serial_pin" Type="varchar(max)" />
+    <Property Name="voucher_pin" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="voucher_amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="date_purchased" Type="smalldatetime" />
+    <Property Name="date_sold" Type="smalldatetime" />
+    <Property Name="customer" Type="varchar" MaxLength="50" />
+    <Property Name="expiry_date" Type="smalldatetime" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="notification_templates">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="type" Type="varchar" MaxLength="50" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="subject" Type="varchar(max)" />
+    <Property Name="content" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="portal_modules">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="module_name" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="slug" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="portal_roles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="role_name" Type="varchar" MaxLength="50" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="portal_users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="first_name" Type="varchar(max)" />
+    <Property Name="last_name" Type="varchar(max)" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="mobile_number" Type="varchar" MaxLength="50" />
+    <Property Name="role" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="date_added" Type="smalldatetime" />
+    <Property Name="last_login" Type="smalldatetime" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="product_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="service_type" Type="bigint" />
+    <Property Name="product_type" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="picture" Type="bigint" />
+    <Property Name="price" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="denomination" Type="varchar(max)" />
+    <Property Name="sort_order" Type="int" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="purchase_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="purchase_type_name" Type="varchar(max)" />
+    <Property Name="display_end_display" Type="varchar(max)" />
+    <Property Name="slug" Type="varchar(max)" />
+    <Property Name="asp_view" Type="varchar(max)" />
+    <Property Name="sort_order" Type="int" />
+    <Property Name="authorized_roles" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="service_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="service_type" Type="varchar(max)" />
+    <Property Name="service_description" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="picture" Type="bigint" />
+    <Property Name="sort_order" Type="int" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="subscription_recipients">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="subscription" Type="bigint" />
+    <Property Name="name_of_recipient" Type="varchar(max)" />
+    <Property Name="title" Type="varchar(max)" />
+    <Property Name="mobile_number" Type="varchar" MaxLength="50" />
+    <Property Name="product_type" Type="varchar(max)" />
+    <Property Name="flexi_amount" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="date_issued" Type="date" />
+    <Property Name="city_town" Type="bigint" />
+    <Property Name="cost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="subscription_type" Type="varchar" MaxLength="50" />
+    <Property Name="creator" Type="bigint" />
+    <Property Name="create_type" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="subscription_run_logs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="subscription_run" Type="bigint" />
+    <Property Name="recipient" Type="bigint" />
+    <Property Name="ran_at" Type="smalldatetime" />
+    <Property Name="product_type" Type="varchar(max)" />
+    <Property Name="serial_pin" Type="varchar(max)" />
+    <Property Name="status" Type="varchar(max)" />
+    <Property Name="status_message" Type="varchar(max)" />
+    <Property Name="response" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="subscription_runs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="subscription" Type="bigint" />
+    <Property Name="run_start_date" Type="smalldatetime" />
+    <Property Name="run_end_date" Type="smalldatetime" />
+    <Property Name="total_transactions" Type="int" />
+    <Property Name="number_success" Type="int" />
+    <Property Name="number_failed" Type="int" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+    <Property Name="runt_type" Type="varchar(max)" />
+    <Property Name="ran_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="subscriptions">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="subscription_name" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="start_date" Type="date" />
+    <Property Name="end_date" Type="date" />
+    <Property Name="freq" Type="varchar(max)" />
+    <Property Name="last_run_date" Type="smalldatetime" />
+    <Property Name="next_run_date" Type="smalldatetime" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="run_day" Type="int" />
+    <Property Name="run_day_of_the_week" Type="varchar" MaxLength="50" />
+    <Property Name="run_month" Type="int" />
+    <Property Name="run_time" Type="varchar" MaxLength="50" />
+    <Property Name="total_cost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="sms_notification" Type="varchar(max)" />
+    <Property Name="is_dynamic" Type="bit" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="system_reports">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="report_name" Type="varchar(max)" />
+    <Property Name="report_description" Type="varchar(max)" />
+    <Property Name="query" Type="varchar(max)" />
+    <Property Name="sort_order" Type="int" />
+    <Property Name="icon" Type="varchar(max)" />
+    <Property Name="report_type" Type="varchar" MaxLength="50" />
+    <Property Name="roles" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="hide_until_search" Type="bit" />
+    <Property Name="table_display_fields" Type="varchar(max)" />
+    <Property Name="filter_fields" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="top_up_logs">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="user" Type="bigint" />
+    <Property Name="log_time" Type="smalldatetime" />
+    <Property Name="recipient" Type="varchar(max)" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="serial_pin" Type="varchar(max)" />
+    <Property Name="voucher_pin" Type="varchar(max)" />
+    <Property Name="amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="top_up_option" Type="bigint" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="response" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="transaction_types">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="varchar(max)" />
+    <Property Name="payment_type" Type="bigint" />
+    <Property Name="debit_credit" Type="varchar" MaxLength="50" />
+    <Property Name="applicable_gl_posting" Type="varchar(max)" />
+    <Property Name="sql_query" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="username" Type="varchar(max)" />
+    <Property Name="first_name" Type="varchar(max)" />
+    <Property Name="last_name" Type="varchar(max)" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="position" Type="varchar(max)" />
+    <Property Name="contact_number" Type="varchar" MaxLength="50" />
+    <Property Name="password" Type="varchar(max)" />
+    <Property Name="token" Type="varchar(max)" />
+    <Property Name="roles" Type="varchar(max)" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="user_type" Type="varchar(max)" />
+    <Property Name="is_active" Type="bit" />
+    <Property Name="last_login_date" Type="smalldatetime" />
+    <Property Name="login_attempts" Type="int" />
+    <Property Name="date_activated" Type="smalldatetime" />
+    <Property Name="force_password_change" Type="bit" />
+    <Property Name="is_admin" Type="bit" />
+    <Property Name="photo" Type="bigint" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="virtual_line_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="bulk_purcahse" Type="bigint" />
+    <Property Name="product_type" Type="bigint" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="qty" Type="int" />
+    <Property Name="unit_price" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="tax" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="status" Type="bigint" />
+    <Property Name="serial_start" Type="varchar(max)" />
+    <Property Name="serial_end" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="virtual_purchase_items">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="bulk_purchase" Type="bigint" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="serial_pin" Type="varchar(max)" />
+    <Property Name="voucher_pin" Type="varchar(max)" />
+    <Property Name="amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="denomination" Type="varchar(max)" />
+    <Property Name="dealer" Type="varchar(max)" />
+    <Property Name="expiry" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="is_sync" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+    <Property Name="date_deleted" Type="datetime" />
+    <Property Name="deleted_by" Type="bigint" />
+  </EntityType>
+  <EntityType Name="virtual_purchases">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="document_type" Type="varchar" MaxLength="50" />
+    <Property Name="status" Type="varchar" MaxLength="50" />
+    <Property Name="dealer" Type="bigint" />
+    <Property Name="purchase_option" Type="varchar" MaxLength="50" />
+    <Property Name="purchase_type" Type="bigint" />
+    <Property Name="purchase_date" Type="smalldatetime" />
+    <Property Name="first_name" Type="varchar(max)" />
+    <Property Name="last_name" Type="varchar(max)" />
+    <Property Name="billing_address" Type="varchar(max)" />
+    <Property Name="company_name" Type="varchar(max)" />
+    <Property Name="purchase_order_number" Type="varchar(max)" />
+    <Property Name="contact_person" Type="varchar(max)" />
+    <Property Name="email_address" Type="varchar(max)" />
+    <Property Name="contact_number" Type="varchar" MaxLength="50" />
+    <Property Name="invoice_number" Type="varchar" MaxLength="50" />
+    <Property Name="invoice_date" Type="date" />
+    <Property Name="sub_total" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="sub_total_less_discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="tax_rate" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="total__tax" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="total" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="description" Type="varchar(max)" />
+    <Property Name="note" Type="varchar(max)" />
+    <Property Name="child_module" Type="bigint" />
+    <Property Name="child_data" Type="bigint" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+    <Property Name="date_created" Type="datetime" Nullable="false" />
+    <Property Name="created_by" Type="bigint" />
+    <Property Name="date_updated" Type="datetime" />
+    <Property Name="updated_by" Type="bigint" />
+  </EntityType>
+  <Function Name="getUnranRecipient" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="subscription_run" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="updateSubscriptionRuns" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="subscription_run" Type="bigint" Mode="In" />
+  </Function>
+  <EntityContainer Name="v360apiModelStoreContainer">
+    <EntitySet Name="api_headers" EntityType="Self.api_headers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="api_requests" EntityType="Self.api_requests" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="api_responses" EntityType="Self.api_responses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="api_settings" EntityType="Self.api_settings" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="api_transactions" EntityType="Self.api_transactions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="apis" EntityType="Self.apis" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="application_setting" EntityType="Self.application_setting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="banners" EntityType="Self.banners" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="bulk_line_items" EntityType="Self.bulk_line_items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="bulk_purchase_items" EntityType="Self.bulk_purchase_items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="bulk_purchases" EntityType="Self.bulk_purchases" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="channels" EntityType="Self.channels" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="citytowns" EntityType="Self.citytowns" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="commission_types" EntityType="Self.commission_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="dealer_deposits" EntityType="Self.dealer_deposits" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="dealer_profile" EntityType="Self.dealer_profile" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="gl_setups" EntityType="Self.gl_setups" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="legal_entity_types" EntityType="Self.legal_entity_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="my_vouchers" EntityType="Self.my_vouchers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="notification_templates" EntityType="Self.notification_templates" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="portal_modules" EntityType="Self.portal_modules" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="portal_roles" EntityType="Self.portal_roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="portal_users" EntityType="Self.portal_users" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="product_types" EntityType="Self.product_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="purchase_types" EntityType="Self.purchase_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="service_types" EntityType="Self.service_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="subscription_recipients" EntityType="Self.subscription_recipients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="subscription_run_logs" EntityType="Self.subscription_run_logs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="subscription_runs" EntityType="Self.subscription_runs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="subscriptions" EntityType="Self.subscriptions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="system_reports" EntityType="Self.system_reports" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="top_up_logs" EntityType="Self.top_up_logs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="transaction_types" EntityType="Self.transaction_types" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="virtual_line_items" EntityType="Self.virtual_line_items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="virtual_purchase_items" EntityType="Self.virtual_purchase_items" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="virtual_purchases" EntityType="Self.virtual_purchases" Schema="dbo" store:Type="Tables" />
+  </EntityContainer>
+</Schema>

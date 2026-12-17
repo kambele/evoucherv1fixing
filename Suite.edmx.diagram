@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4477d902e2c742af9730e0b74bb2f611" Name="Diagram1" ZoomLevel="72">
+        <EntityTypeShape EntityType="v360apiModel.api_headers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.api_requests" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.api_responses" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.api_settings" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.api_transactions" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.api" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.channel" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="v360apiModel.dealer_profile" Width="1.5" PointX="7.375" PointY="6.75" />
+        <EntityTypeShape EntityType="v360apiModel.product_types" Width="1.5" PointX="9.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.service_types" Width="1.5" PointX="9.375" PointY="5.75" />
+        <EntityTypeShape EntityType="v360apiModel.application_setting" Width="1.5" PointX="9.375" PointY="10.75" />
+        <EntityTypeShape EntityType="v360apiModel.subscription" Width="1.5" PointX="11.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.subscription_recipients" Width="2.875" PointX="11.25" PointY="7" />
+        <EntityTypeShape EntityType="v360apiModel.citytown" Width="1.5" PointX="0.75" PointY="12.75" />
+        <EntityTypeShape EntityType="v360apiModel.my_vouchers" Width="1.5" PointX="5.375" PointY="12.75" />
+        <EntityTypeShape EntityType="v360apiModel.bulk_purchase_items" Width="1.5" PointX="11.375" PointY="12.75" />
+        <EntityTypeShape EntityType="v360apiModel.bulk_purchases" Width="1.5" PointX="13.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.portal_modules" Width="1.5" PointX="13.375" PointY="7.75" />
+        <EntityTypeShape EntityType="v360apiModel.portal_roles" Width="1.5" PointX="13.375" PointY="12.75" />
+        <EntityTypeShape EntityType="v360apiModel.portal_users" Width="1.5" PointX="13.375" PointY="15.875" />
+        <EntityTypeShape EntityType="v360apiModel.notification_templates" Width="1.5" PointX="15.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.top_up_logs" Width="1.5" PointX="15.375" PointY="5.75" />
+        <EntityTypeShape EntityType="v360apiModel.commission_types" Width="1.5" PointX="15.375" PointY="11.75" />
+        <EntityTypeShape EntityType="v360apiModel.bulk_line_items" Width="1.5" PointX="15.375" PointY="15.75" />
+        <EntityTypeShape EntityType="v360apiModel.legal_entity_types" Width="1.5" PointX="0.75" PointY="15.875" />
+        <EntityTypeShape EntityType="v360apiModel.gl_setups" Width="1.5" PointX="17.375" PointY="6.75" />
+        <EntityTypeShape EntityType="v360apiModel.transaction_types" Width="1.5" PointX="9.375" PointY="14" />
+        <EntityTypeShape EntityType="v360apiModel.purchase_types" Width="1.5" PointX="17.375" PointY="11.75" />
+        <EntityTypeShape EntityType="v360apiModel.virtual_line_items" Width="1.5" PointX="17.375" PointY="16.75" />
+        <EntityTypeShape EntityType="v360apiModel.virtual_purchases" Width="1.5" PointX="3.375" PointY="18.75" />
+        <EntityTypeShape EntityType="v360apiModel.system_reports" Width="1.5" PointX="17.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.banner" Width="1.5" PointX="5.375" PointY="18.75" />
+        <EntityTypeShape EntityType="v360apiModel.virtual_purchase_items" Width="1.5" PointX="7.375" PointY="18.75" />
+        <EntityTypeShape EntityType="v360apiModel.dealer_deposits" Width="1.5" PointX="9.375" PointY="18.75" />
+        <EntityTypeShape EntityType="v360apiModel.subscription_run_logs" Width="3.375" PointX="19.375" PointY="0.75" />
+        <EntityTypeShape EntityType="v360apiModel.AspNetUser" Width="1.5" PointX="0.75" PointY="19.75" />
+        <EntityTypeShape EntityType="v360apiModel.user" Width="1.5" PointX="19.75" PointY="6.75" />
+        <EntityTypeShape EntityType="v360apiModel.subscription_runs" Width="1.5" PointX="19.375" PointY="14.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
